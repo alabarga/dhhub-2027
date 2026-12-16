@@ -2,7 +2,7 @@
 (() => {
   const root = new URL("..", document.currentScript.src).href;
   const links = [
-    ["Edición 2026", "2026/", ["2026/", "PROGRAMA_2026"]],
+    ["Edición 2026", "https://sites.google.com/upr.edu/dhhub/inicio", []],
     ["Programa 2027", "PROGRAMA.html", ["PROGRAMA.html", "2027/"]],
     ["Ejemplos", "ejemplos/", ["ejemplos/"]],
   ];
@@ -29,7 +29,7 @@
   nav.className = "site-nav";
   nav.setAttribute("aria-label", "Sitio");
   nav.innerHTML = `<a class="brand" href="${root}">DH Hub</a>` + links.map(([label, href, match]) =>
-    `<a href="${root}${href}"${match.some(m => here.startsWith(m)) ? ' aria-current="page"' : ""}>${label}</a>`
+    `<a href="${new URL(href, root)}"${match.some(m => here.startsWith(m)) ? ' aria-current="page"' : ""}>${label}</a>`
   ).join("");
   document.body.prepend(nav);
   // Los mapas a pantalla completa (Leaflet) recalculan su tamaño al encoger el contenedor.
