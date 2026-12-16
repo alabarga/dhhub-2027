@@ -15,185 +15,185 @@
      "num": 32246,
      "version": "2026-06-30",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/32246/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-01-12",
+     "fuente": "Vantor",
+     "resolucion_m": 0.5
     },
     {
      "num": 10842,
      "version": "2026-05-28",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10842/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-01-12",
+     "fuente": "Vantor",
+     "resolucion_m": 0.5
     },
     {
      "num": 22869,
      "version": "2026-03-26",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/22869/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-01-12",
+     "fuente": "Vantor",
+     "resolucion_m": 0.5
     },
     {
      "num": 51127,
      "version": "2025-11-20",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/51127/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-01-12",
+     "fuente": "Vantor",
+     "resolucion_m": 0.5
     },
     {
      "num": 48925,
      "version": "2025-06-26",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/48925/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2024-01-30",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 25285,
      "version": "2025-05-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/25285/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2024-01-30",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 27982,
      "version": "2025-04-24",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/27982/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2024-01-30",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 32553,
      "version": "2024-08-15",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/32553/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2024-01-30",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 12428,
      "version": "2024-06-06",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12428/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-11-08",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 13968,
      "version": "2024-03-28",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13968/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-11-08",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 47963,
      "version": "2023-06-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/47963/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-11-08",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 57965,
      "version": "2023-02-23",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/57965/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-11-08",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 11475,
      "version": "2023-01-11",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/11475/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2020-05-16",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 4905,
      "version": "2022-06-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4905/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2020-05-16",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 48624,
      "version": "2021-11-30",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/48624/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2020-05-16",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 15423,
      "version": "2021-05-19",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/15423/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-01-15",
+     "fuente": "Maxar",
+     "resolucion_m": 0.31
     },
     {
      "num": 27659,
      "version": "2021-04-28",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/27659/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-01-15",
+     "fuente": "Maxar",
+     "resolucion_m": 0.31
     },
     {
      "num": 9812,
      "version": "2021-02-24",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/9812/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-01-15",
+     "fuente": "Maxar",
+     "resolucion_m": 0.31
     },
     {
      "num": 20753,
      "version": "2020-11-18",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/20753/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-01-15",
+     "fuente": "Maxar",
+     "resolucion_m": 0.31
     },
     {
      "num": 16062,
      "version": "2020-03-23",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/16062/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-01-15",
+     "fuente": "Maxar",
+     "resolucion_m": 0.31
     },
     {
      "num": 4756,
      "version": "2019-12-12",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4756/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-01-15",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.31
     },
     {
      "num": 9892,
      "version": "2019-09-18",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/9892/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2017-11-01",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.5
     },
     {
      "num": 12576,
      "version": "2019-06-05",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12576/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2018-01-04",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.31
     },
     {
      "num": 27946,
@@ -215,9 +215,9 @@
      "num": 10,
      "version": "2014-02-20",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2011-09-16",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.5
     }
    ]
   },
@@ -234,137 +234,137 @@
      "num": 32246,
      "version": "2026-06-30",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/32246/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-06-06",
+     "fuente": "Vantor",
+     "resolucion_m": 0.34
     },
     {
      "num": 10842,
      "version": "2026-05-28",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10842/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-06-06",
+     "fuente": "Vantor",
+     "resolucion_m": 0.34
     },
     {
      "num": 51127,
      "version": "2025-11-20",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/51127/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-06-06",
+     "fuente": "Vantor",
+     "resolucion_m": 0.34
     },
     {
      "num": 25285,
      "version": "2025-05-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/25285/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2024-01-19",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 27982,
      "version": "2025-04-24",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/27982/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2024-01-19",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 32553,
      "version": "2024-08-15",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/32553/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2024-01-19",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 12428,
      "version": "2024-06-06",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12428/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-11-03",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 47963,
      "version": "2023-06-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/47963/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-11-03",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 57965,
      "version": "2023-02-23",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/57965/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-11-03",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 4905,
      "version": "2022-06-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4905/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2021-01-16",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 48624,
      "version": "2021-11-30",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/48624/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2021-01-16",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 15423,
      "version": "2021-05-19",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/15423/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2021-01-16",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 9812,
      "version": "2021-02-24",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/9812/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2020-02-23",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 20753,
      "version": "2020-11-18",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/20753/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2020-02-23",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 4756,
      "version": "2019-12-12",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4756/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2017-11-01",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.5
     },
     {
      "num": 9892,
      "version": "2019-09-18",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/9892/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2017-11-01",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.5
     },
     {
      "num": 12576,
      "version": "2019-06-05",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12576/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2014-09-09",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.5
     },
     {
      "num": 27946,
@@ -386,9 +386,9 @@
      "num": 10,
      "version": "2014-02-20",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2010-04-27",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.5
     }
    ]
   },
@@ -397,7 +397,7 @@
    "nombre": "Playa El Único",
    "municipio": "Dorado",
    "grupo": "Chelonia (nidos de tinglar)",
-   "lat": 18.4685,
+   "lat": 18.4662,
    "lon": -66.2369,
    "zoom": 16,
    "versiones": [
@@ -405,121 +405,121 @@
      "num": 10842,
      "version": "2026-05-28",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10842/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-08-09",
+     "fuente": "Vantor",
+     "resolucion_m": 0.5
     },
     {
      "num": 51127,
      "version": "2025-11-20",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/51127/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-08-09",
+     "fuente": "Vantor",
+     "resolucion_m": 0.5
     },
     {
      "num": 27982,
      "version": "2025-04-24",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/27982/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2024-01-30",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 32553,
      "version": "2024-08-15",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/32553/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2024-01-30",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 12428,
      "version": "2024-06-06",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12428/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-11-08",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 47963,
      "version": "2023-06-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/47963/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-11-08",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 57965,
      "version": "2023-02-23",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/57965/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-11-08",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 4905,
      "version": "2022-06-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4905/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2021-01-16",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 48624,
      "version": "2021-11-30",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/48624/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2021-01-16",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 15423,
      "version": "2021-05-19",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/15423/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-01-15",
+     "fuente": "Maxar",
+     "resolucion_m": 0.31
     },
     {
      "num": 9812,
      "version": "2021-02-24",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/9812/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-01-15",
+     "fuente": "Maxar",
+     "resolucion_m": 0.31
     },
     {
      "num": 20753,
      "version": "2020-11-18",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/20753/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-01-15",
+     "fuente": "Maxar",
+     "resolucion_m": 0.31
     },
     {
      "num": 4756,
      "version": "2019-12-12",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4756/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-01-15",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.31
     },
     {
      "num": 9892,
      "version": "2019-09-18",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/9892/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2018-06-04",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.5
     },
     {
      "num": 12576,
      "version": "2019-06-05",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12576/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2018-01-04",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.31
     },
     {
      "num": 27946,
@@ -541,9 +541,9 @@
      "num": 10,
      "version": "2014-02-20",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2011-09-16",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.5
     }
    ]
   },
@@ -560,97 +560,97 @@
      "num": 10842,
      "version": "2026-05-28",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10842/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-10-19",
+     "fuente": "Vantor",
+     "resolucion_m": 0.34
     },
     {
      "num": 22869,
      "version": "2026-03-26",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/22869/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-10-19",
+     "fuente": "Vantor",
+     "resolucion_m": 0.34
     },
     {
      "num": 51127,
      "version": "2025-11-20",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/51127/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2024-02-18",
+     "fuente": "Vantor",
+     "resolucion_m": 0.5
     },
     {
      "num": 48925,
      "version": "2025-06-26",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/48925/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2024-02-18",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 27982,
      "version": "2025-04-24",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/27982/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2024-02-18",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 12428,
      "version": "2024-06-06",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12428/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2024-02-18",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 47963,
      "version": "2023-06-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/47963/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-03-29",
+     "fuente": "Maxar",
+     "resolucion_m": 0.31
     },
     {
      "num": 4905,
      "version": "2022-06-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4905/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-01-18",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 15423,
      "version": "2021-05-19",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/15423/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2017-10-24",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 9812,
      "version": "2021-02-24",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/9812/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2020-01-21",
+     "fuente": "Maxar",
+     "resolucion_m": 0.31
     },
     {
      "num": 20753,
      "version": "2020-11-18",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/20753/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2020-01-21",
+     "fuente": "Maxar",
+     "resolucion_m": 0.31
     },
     {
      "num": 9892,
      "version": "2019-09-18",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/9892/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2017-10-24",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.5
     },
     {
      "num": 21750,
@@ -664,9 +664,9 @@
      "num": 10,
      "version": "2014-02-20",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2010-08-23",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.5
     }
    ]
   },
@@ -683,97 +683,97 @@
      "num": 10842,
      "version": "2026-05-28",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10842/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-02-19",
+     "fuente": "Vantor",
+     "resolucion_m": 0.34
     },
     {
      "num": 22869,
      "version": "2026-03-26",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/22869/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-02-19",
+     "fuente": "Vantor",
+     "resolucion_m": 0.34
     },
     {
      "num": 51127,
      "version": "2025-11-20",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/51127/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-02-19",
+     "fuente": "Vantor",
+     "resolucion_m": 0.34
     },
     {
      "num": 48925,
      "version": "2025-06-26",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/48925/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
+     "captura": "2025-01-08",
+     "fuente": "Maxar",
      "resolucion_m": null
     },
     {
      "num": 27982,
      "version": "2025-04-24",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/27982/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
+     "captura": "2025-01-08",
+     "fuente": "Maxar",
      "resolucion_m": null
     },
     {
      "num": 12428,
      "version": "2024-06-06",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12428/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-11-08",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 47963,
      "version": "2023-06-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/47963/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-11-08",
+     "fuente": "Maxar",
+     "resolucion_m": 0.46
     },
     {
      "num": 4905,
      "version": "2022-06-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4905/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-10-12",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 15423,
      "version": "2021-05-19",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/15423/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-01-15",
+     "fuente": "Maxar",
+     "resolucion_m": 0.31
     },
     {
      "num": 9812,
      "version": "2021-02-24",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/9812/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-10-12",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 20753,
      "version": "2020-11-18",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/20753/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-10-12",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 9892,
      "version": "2019-09-18",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/9892/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-01-15",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.31
     },
     {
      "num": 21750,
@@ -787,9 +787,9 @@
      "num": 10,
      "version": "2014-02-20",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2010-01-15",
+     "fuente": "UPR-RP",
+     "resolucion_m": 0.30000001192092896
     }
    ]
   },
@@ -806,89 +806,89 @@
      "num": 10842,
      "version": "2026-05-28",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10842/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-09-20",
+     "fuente": "Vantor",
+     "resolucion_m": 0.34
     },
     {
      "num": 22869,
      "version": "2026-03-26",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/22869/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-09-20",
+     "fuente": "Vantor",
+     "resolucion_m": 0.34
     },
     {
      "num": 25285,
      "version": "2025-05-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/25285/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2025-03-02",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 27982,
      "version": "2025-04-24",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/27982/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2024-03-13",
+     "fuente": "Maxar",
+     "resolucion_m": 0.31
     },
     {
      "num": 12428,
      "version": "2024-06-06",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12428/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-01-28",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 47963,
      "version": "2023-06-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/47963/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2022-01-28",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 4905,
      "version": "2022-06-29",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4905/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-12-08",
+     "fuente": "Maxar",
+     "resolucion_m": 0.31
     },
     {
      "num": 15423,
      "version": "2021-05-19",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/15423/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-08-08",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 9812,
      "version": "2021-02-24",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/9812/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-08-08",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 20753,
      "version": "2020-11-18",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/20753/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2019-08-08",
+     "fuente": "Maxar",
+     "resolucion_m": 0.5
     },
     {
      "num": 9892,
      "version": "2019-09-18",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/9892/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2017-10-04",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.46
     },
     {
      "num": 21750,
@@ -902,9 +902,9 @@
      "num": 10,
      "version": "2014-02-20",
      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/{level}/{row}/{col}",
-     "captura": null,
-     "fuente": null,
-     "resolucion_m": null
+     "captura": "2010-08-23",
+     "fuente": "DigitalGlobe",
+     "resolucion_m": 0.5
     }
    ]
   }

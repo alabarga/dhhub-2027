@@ -73,6 +73,7 @@
     .cmp-body.over { grid-template-rows: 1fr; }
   }
 </style>
+  <script src="../../assets/nav.js" defer></script>
 </head>
 <body>
 <header class="page-head">
@@ -229,8 +230,11 @@ function applyFilter() {
 
 function timeline() {
   const el = document.getElementById("timeline");
-  const W = el.clientWidth, H = 96, years = d3.range(1937, 1943), r = 7, gap = 18, perRow = 6;
+  const W = el.clientWidth, years = d3.range(1937, 1943), r = 7, gap = 18;
   const x = d3.scaleBand(years, [0, W]).padding(.06);
+  const perRow = Math.max(2, Math.min(6, Math.floor((x.bandwidth() - 4) / gap)));
+  const rows = Math.ceil(d3.max(d3.rollups(fotos, v => v.length, f => f.anio), d => d[1]) / perRow);
+  const H = rows * gap + 58;  // filas de puntos (de abajo arriba) + año + recuento
   const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
     .attr("aria-label", "Número de fotografías por año, 1937 a 1942");
   const byYear = d3.group(fotos.slice().sort((a, b) => d3.ascending(a.fotografo, b.fotografo) || d3.ascending(a.mes, b.mes)), f => f.anio);
@@ -247,7 +251,7 @@ function timeline() {
     d3.select(this).selectAll("circle").data(list).join("circle").attr("class", "dot")
       .attr("r", r).attr("fill", color)
       .attr("cx", (d, i) => x0 + (i % perRow) * gap)
-      .attr("cy", (d, i) => 44 - Math.floor(i / perRow) * gap - (list.length > perRow ? 0 : 9))
+      .attr("cy", (d, i) => H - 46 - Math.floor(i / perRow) * gap)
       .on("mouseenter", (e, d) => { tip.innerHTML = `<strong>${esc(d.titulo)}</strong><br>${esc(d.lugar)} · ${d.anio}<br>${esc(d.fotografo)}`; tip.style.opacity = 1; })
       .on("mousemove", e => { tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px"; })
       .on("mouseleave", () => tip.style.opacity = 0)

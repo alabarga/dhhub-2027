@@ -1,4 +1,6 @@
 # DH Hub
+
+![Rayas de calentamiento de Puerto Rico, 1940–2025](assets/rayas-pr.png)
  
 A partir  del proyecto UPR Caribe Digital y como continuidad a ese esfuerzo de los pasados tres años, desarrollamos y lanzamos este verano el primer Centro de Humanidades Digitales en el Caribe hispano, llamado DH Hub (puedes ver algunas de nuestras iniciativas en Instagram). Este esfuerzo va encaminado a brindar acompañamiento a grupos comunitarios, profesores y bibliotecarios en la creación de proyectos digitales vinculados a las Humanidades Digitales a través de capacitaciones y apoyo técnico. 
  
@@ -8,9 +10,9 @@ El Hub cuenta con tres líneas de trabajo: la primera es un instituto de verano,
  
 Las tres cohortes que el DH Hub tiene programadas hasta 2029 giran en torno al medioambiente. Este primer año, por ejemplo, abordamos el derecho a la tierra y la soberanía alimentaria en el medio sonoro a través de [Habitar la tierra: Sonoridades de un archivo vivo](https://sites.google.com/upr.edu/dhhub/inicio). 
 
-Las presentaciones finales que los docentes y grupos comunitarios expusieron en la pasada edición del Instituto de Verano estan en [2026]. A todos los grupos se les brindó la plantilla de presentación, cuyas partes componen la micropropuesta. Las que figuran en ese archivo fueron las seleccionadas para el Programa de Residencia en curso.
+Las presentaciones finales que los docentes y grupos comunitarios expusieron en la pasada edición del Instituto de Verano están en [2026](2026/). A todos los grupos se les brindó la plantilla de presentación, cuyas partes componen la micropropuesta. Las que figuran en ese archivo fueron las seleccionadas para el Programa de Residencia en curso.
  
-La del próximo año 2027 se centrará en la justicia climática. Bajo el título "Archivo climático invisible: Paisajes de la memoria en transformación", queremos enfocarnos en los seres vivos no humanos como sujetos y en las visualizaciones digitales como medio. contemplamos invitar a grupos comunitarios vinculados con la defensa del medio ambiente en Puerto Rico, especialmente de organismos vivos no humanos. Tenemos una lista interna preliminar. 
+La del próximo año 2027 se centrará en la justicia climática. Bajo el título "Archivo climático invisible: Paisajes de la memoria en transformación", queremos enfocarnos en los seres vivos no humanos como sujetos y en las visualizaciones digitales como medio. Contemplamos invitar a grupos comunitarios vinculados con la defensa del medio ambiente en Puerto Rico, especialmente de organismos vivos no humanos. Algunos colectivos representativos son 
 
 - [Chelonia](https://www.cheloniapr.org/)
 - [El Puente Puerto Rico](https://elpuenteelacpr.org/)
@@ -19,15 +21,21 @@ La del próximo año 2027 se centrará en la justicia climática. Bajo el títul
 - [Ciudadanos del Karso](https://cdk-pr.org/)
 - [Cabachuelas](https://cabachuelas.org/)
 - [Campamento Murciélago](https://www.murcielagos.org/)
+- ...
 
-## Referencias
+## Instituto de Verano 2027: *Archivo climático invisible*
 
-- https://visualisingclimate.com/archive/2026/abstract_book
-- https://ourworldindata.org/grapher/date-of-the-peak-cherry-tree-blossom-in-kyoto
-- https://showyourstripes.info/
-- https://www.nationalgeographic.com/magazine/graphics/bird-migration-interactive-maps
-- https://cartographicperspectives.org/index.php/journal/article/view/1510/1687
-- https://phenobase.org/
-- https://www.caricoos.org/
-- https://costavispr.com/
-- https://desarrollo.paralanaturaleza.org/es/aves-biodiversidad-y-comunidad-un-triunfo-para-el-oeste-de-puerto-rico/ (https://ebird.org/barchart?r=L9888954&yr=all&m=&continue)
+- **[Programa](PROGRAMA.md)**: marco teórico-práctico, líneas de exploración y horario de los cuatro días.
+- **[Colectivos candidatos](2027/README.md)**: qué datos y visualizaciones tiene ya cada colectivo.
+- **[Ejemplos](ejemplos/)**: ocho prototipos con datos reales que muestran lo que se puede construir en el Instituto y en la Residencia.
+
+<p>
+<a href="ejemplos/rayas-calentamiento/"><img src="ejemplos/rayas-calentamiento/thumb.jpg" width="24%" alt="Rayas de calentamiento de Puerto Rico"></a>
+<a href="ejemplos/nivel-del-mar/"><img src="ejemplos/nivel-del-mar/thumb.jpg" width="24%" alt="Nivel del mar en San Juan"></a>
+<a href="ejemplos/floracion-kioto/"><img src="ejemplos/floracion-kioto/thumb.jpg" width="24%" alt="Floración del cerezo en Kioto"></a>
+<a href="ejemplos/fenologia-pr/"><img src="ejemplos/fenologia-pr/thumb.jpg" width="24%" alt="Floración de árboles de Puerto Rico"></a>
+<a href="ejemplos/migraciones/"><img src="ejemplos/migraciones/thumb.jpg" width="24%" alt="Migración de aves hacia Puerto Rico"></a>
+<a href="ejemplos/chelonia/"><img src="ejemplos/chelonia/thumb.jpg" width="24%" alt="Nidos de tinglar de Chelonia"></a>
+<a href="ejemplos/antes-despues/"><img src="ejemplos/antes-despues/thumb.jpg" width="24%" alt="Comparador satelital antes y después"></a>
+<a href="ejemplos/fotos-antiguas/"><img src="ejemplos/fotos-antiguas/thumb.jpg" width="24%" alt="Fotografías antiguas geolocalizadas"></a>
+</p>

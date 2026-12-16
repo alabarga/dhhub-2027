@@ -16,7 +16,7 @@ TILEMAP = "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imager
 LUGARES = [
     ("cucharillas", "Ciénaga Las Cucharillas", "Cataño", "Corredor del Yaguazo", 18.4400, -66.1370, 15),
     ("pinones", "Bosque y Laguna de Piñones", "Loíza", "Corporación Piñones Se Integra (COPI)", 18.4420, -65.9480, 15),
-    ("el-unico", "Playa El Único", "Dorado", "Chelonia (nidos de tinglar)", 18.4685, -66.2369, 16),
+    ("el-unico", "Playa El Único", "Dorado", "Chelonia (nidos de tinglar)", 18.4662, -66.2369, 16),
     ("cueva-indio", "Cueva del Indio", "Arecibo", "Murciélagos Beach Defenders / Campamento Murciélago", 18.4925, -66.6405, 17),
     ("cabachuelas", "Reserva Natural Las Cabachuelas", "Morovis", "Cabachuelas (CABACOOP)", 18.3473, -66.4532, 16),
     ("rincon", "Costa de Rincón (Balneario y Córcega)", "Rincón", "Erosión costera", 18.3330, -67.2525, 16),

@@ -49,6 +49,7 @@
     .tag { font-size: 12px; } .tag b { font-size: 13px; }
   }
 </style>
+  <script src="../../assets/nav.js" defer></script>
 </head>
 <body>
 <header class="page-head">
@@ -83,8 +84,8 @@
       </div>
       <div class="meta" id="meta"></div>
     </div>
-    <figcaption>Cada fecha es una versión del archivo Esri World Imagery Wayback. Solo se listan las versiones cuya imagen cambia en este lugar.
-      Entre paréntesis va la fecha de captura de la imagen en el centro del mapa (puede diferir en los bordes). Arrastra el círculo blanco o usa las flechas del teclado sobre él.</figcaption>
+    <figcaption>Cada fecha es una versión del archivo Esri World Imagery Wayback. Solo se lista una versión por cada imagen distinta en este lugar.
+      La fecha que se muestra es la de captura de la imagen en el centro del mapa (en los bordes puede ser otra). Arrastra el círculo blanco o usa las flechas del teclado sobre él.</figcaption>
   </figure>
 </main>
 
@@ -145,7 +146,7 @@ let capaL = null, capaR = null, lugar = null, datos = null;
 
 const tpl = u => u.replace("{level}", "{z}").replace("{row}", "{y}").replace("{col}", "{x}");
 const fmt = d => { const [y, m, dd] = d.split("-"); return `${+dd} ${["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][m - 1]} ${y}`; };
-const etiqueta = v => `${fmt(v.version)}${v.captura ? ` (imagen ${fmt(v.captura)})` : ""}`;
+const etiqueta = v => v.captura ? `Imagen de ${fmt(v.captura)} · versión ${fmt(v.version)}` : `Versión ${fmt(v.version)} · captura sin fecha`;
 const fechaReal = v => v.captura || v.version;
 
 function capa(v, pane) {
@@ -168,7 +169,8 @@ function setVersion(lado, num) {
   else { if (capaR) map.removeLayer(capaR); capaR = capa(v, "der").addTo(map); }
   document.getElementById(lado).value = v.num;
   const tag = document.getElementById(lado === "izq" ? "tagL" : "tagR");
-  tag.innerHTML = `<b>${v.captura ? fmt(v.captura) : fmt(v.version)}</b>${v.captura ? "Imagen capturada" : "Versión"}${v.captura ? ` · versión ${fmt(v.version)}` : ""}`;
+  tag.innerHTML = v.captura ? `<b>${fmt(v.captura)}</b>Fecha de la imagen${v.fuente ? ` · ${v.fuente}` : ""}`
+    : `<b>Antes del ${fmt(v.version)}</b>Fecha de captura no disponible`;
   const a = lugar.versiones.find(v => v.num === +document.getElementById("izq").value);
   const b = lugar.versiones.find(v => v.num === +document.getElementById("der").value);
   if (a && b) document.getElementById("meta").innerHTML =

@@ -1,6 +1,6 @@
 # Archivo climático invisible: paisajes de la memoria en transformación
 
-**Instituto de Verano 2027 · DH Hub · Universidad de Puerto Rico**
+**Instituto de Verano 2027 · DH Hub · Universidad de Puerto Rico**\
 Del martes 3 al viernes 6 de agosto de 2027 (fechas por confirmar)
 
 *Archivo climático invisible* es un taller teórico-práctico sobre la justicia climática. Pone en el centro a los seres vivos no humanos (tortugas, aves, manglares, árboles, murciélagos, anfibios) y usa la visualización de datos como medio. El cambio climático ya está registrado en muchos sitios: en los nidos que se cuentan cada temporada en una playa, en la fecha en que florece un árbol, en las fotografías antiguas de una costa que ya no existe o en la memoria de quienes viven junto a una ciénaga que se inunda. Ese archivo está disperso y casi nunca se ve. El taller propone hacerlo visible: aprender a obtener, cuidar, interpretar y dar forma a esos datos junto a las comunidades que los producen y los custodian.

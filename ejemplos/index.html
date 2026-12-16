@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejemplos · Archivo climático invisible · DH Hub</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="../assets/nav.js" defer></script>
+  <style>
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin: 12px 0 8px; }
+    .card {
+      display: flex; flex-direction: column; text-decoration: none; color: inherit;
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden; transition: transform .15s, box-shadow .15s;
+    }
+    .card:hover, .card:focus-visible { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(20,24,33,.08), 0 16px 32px rgba(20,24,33,.1); }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--line); }
+    .card div { padding: 14px 16px 16px; }
+    .card h3 { font: 700 19px/1.25 var(--serif); margin: 0 0 6px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .card .src { margin-top: 10px; font-size: 12px; color: var(--accent); font-weight: 500; }
+    section > h2 { margin-top: 40px; }
+    section > p { color: var(--muted); max-width: 760px; margin: 0 0 4px; }
+  </style>
+</head>
+<body>
+  <header class="page-head">
+    <p class="kicker">Instituto de Verano 2027 · Archivo climático invisible</p>
+    <h1>Ejemplos</h1>
+    <p class="lede">Ocho prototipos construidos con datos reales sobre Puerto Rico y sus seres vivos no humanos. Muestran qué se puede hacer en el Instituto y en la Residencia. Cada uno incluye sus datos y un script para volver a descargarlos.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Datos climáticos locales</h2>
+      <p>Temperatura y nivel del mar en Puerto Rico, contados a escala de isla y de bahía.</p>
+      <div class="grid">
+        <a class="card" href="rayas-calentamiento/">
+          <img src="rayas-calentamiento/thumb.jpg" alt="Rayas de calentamiento de Puerto Rico, de azul a rojo" loading="lazy">
+          <div><h3>Puerto Rico se calienta, una raya a la vez</h3>
+            <p>Rayas de calentamiento de 1940 a 2025 para la isla y siete municipios.</p>
+            <p class="src">ERA5 · Open-Meteo</p></div>
+        </a>
+        <a class="card" href="nivel-del-mar/">
+          <img src="nivel-del-mar/thumb.jpg" alt="Serie del nivel medio del mar en San Juan con tendencia creciente" loading="lazy">
+          <div><h3>El mar que sube en San Juan</h3>
+            <p>Más de 60 años de mareógrafo en La Puntilla: unos 14 cm desde 1962, y el ritmo casi se ha duplicado.</p>
+            <p class="src">NOAA · estación 9755371</p></div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Fenología: los calendarios de la vida</h2>
+      <p>Cuándo florecen las plantas, según registros culturales de siglos y la ciencia ciudadana de hoy.</p>
+      <div class="grid">
+        <a class="card" href="floracion-kioto/">
+          <img src="floracion-kioto/thumb.jpg" alt="Fechas de floración del cerezo en Kioto desde el año 812" loading="lazy">
+          <div><h3>Doce siglos de cerezos en flor en Kioto</h3>
+            <p>Diarios de la corte y poesía waka como archivo climático: la floración llega hoy unos 11 días antes.</p>
+            <p class="src">Aono et al. · Our World in Data</p></div>
+        </a>
+        <a class="card" href="fenologia-pr/">
+          <img src="fenologia-pr/thumb.jpg" alt="Calendario circular de floración de seis árboles de Puerto Rico" loading="lazy">
+          <div><h3>¿Cuándo florecen los árboles de Puerto Rico?</h3>
+            <p>Calendario circular de floración del flamboyán, el roble blanco, la maga y otros árboles.</p>
+            <p class="src">iNaturalist</p></div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Seres no humanos como sujeto</h2>
+      <p>Aves que conectan la ciénaga con el continente y tortugas que vuelven cada año a la misma playa.</p>
+      <div class="grid">
+        <a class="card" href="migraciones/">
+          <img src="migraciones/thumb.jpg" alt="Mapa de densidad de observaciones de candelita en enero sobre el Caribe" loading="lazy">
+          <div><h3>Mensajeras del humedal</h3>
+            <p>Mapa animado del pulso migratorio de cinco aves que pasan el invierno en Puerto Rico.</p>
+            <p class="src">GBIF · eBird, iNaturalist</p></div>
+        </a>
+        <a class="card" href="chelonia/">
+          <img src="chelonia/thumb.jpg" alt="Mapa satelital de nidos de tinglar en Playa El Único con paneles de datos" loading="lazy">
+          <div><h3>Tinglar Dorado 2024</h3>
+            <p>Los nidos de tinglar de Chelonia en un mapa a pantalla completa, con gráficos que filtran el mapa.</p>
+            <p class="src">Chelonia · ArcGIS (prototipo)</p></div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Paisajes en transformación</h2>
+      <p>Comparar el mismo lugar en dos momentos: desde el satélite y desde la fotografía de archivo.</p>
+      <div class="grid">
+        <a class="card" href="antes-despues/">
+          <img src="antes-despues/thumb.jpg" alt="Comparador satelital de la Ciénaga Las Cucharillas, 2011 y 2025" loading="lazy">
+          <div><h3>Antes y después desde el satélite</h3>
+            <p>Seis lugares de los colectivos invitados, de 2010 a hoy, antes y después de María.</p>
+            <p class="src">Esri World Imagery Wayback</p></div>
+        </a>
+        <a class="card" href="fotos-antiguas/">
+          <img src="fotos-antiguas/thumb.jpg" alt="Mapa de Puerto Rico con fotografías históricas geolocalizadas" loading="lazy">
+          <div><h3>Fotografías de ayer, paisajes de hoy</h3>
+            <p>Veinte fotografías de la FSA (1937–1942) geolocalizadas y comparadas con el presente.</p>
+            <p class="src">Library of Congress · dominio público</p></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <section class="notes">
+    <h2>Sobre los ejemplos</h2>
+    <p>Son prototipos de demostración para la propuesta del Instituto. Se construyeron con D3 y Leaflet, sin pasos de compilación, a partir de datos abiertos o públicos descargados en diciembre de 2026. Cuando los datos pertenecen a un colectivo, como en el caso de Chelonia, el ejemplo está pendiente de su aprobación: en el modelo poscustodial del DH Hub, los datos son de quienes los producen.</p>
+  </section>
+
+  <footer class="page-foot">DH Hub · Universidad de Puerto Rico</footer>
+</body>
+</html>

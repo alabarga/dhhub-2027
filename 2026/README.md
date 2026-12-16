@@ -1,6 +1,6 @@
 # Micropropuestas — Instituto de Verano 2026
 
-*Habitar la tierra: sonoridades de un archivo vivo.* Resumen de las presentaciones finales del 7 de agosto de 2026, seleccionadas para el Programa de Residencia (agosto 2026 – mayo 2027). Todas siguen la plantilla del DH Hub: ¿Qué?, ¿Para qué?, ¿Para quién?, materiales, retos, mini checklist de verificación y comentarios adicionales.
+*Habitar la tierra: sonoridades de un archivo vivo.* Resumen de las presentaciones finales del 7 de agosto de 2026, seleccionadas para el Programa de Residencia (agosto 2026 – mayo 2027). Todas siguen la plantilla del DH Hub: ¿Qué?, ¿Para qué?, ¿Para quién?, materiales, retos, mini checklist de verificación y comentarios adicionales. Consulta el [programa del Instituto 2026](../PROGRAMA_2026.md).
 
 ## La Colmena Cimarrona: historias de abejas en resistencia
 

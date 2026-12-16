@@ -111,6 +111,7 @@
     .leaflet-bottom.leaflet-left { display: none; }
   }
 </style>
+  <script src="../../assets/nav.js" defer></script>
 </head>
 <body class="full">
 <div id="map" role="region" aria-label="Mapa de nidos de tinglar en Playa El Único, Dorado"></div>
@@ -423,7 +424,7 @@ d3.json("data/nidos_2024.geojson").then(gj => {
   const mobile = matchMedia("(max-width: 760px)").matches;
   map.fitBounds(L.latLngBounds(core.map(d => [d.lat, d.lon])), mobile
     ? { paddingTopLeft: [10, 170], paddingBottomRight: [10, 80] }
-    : { paddingTopLeft: [24, 500], paddingBottomRight: [400, 70] });  // la playa corre bajo el panel izquierdo
+    : { paddingTopLeft: [24, Math.min(500, map.getSize().y * 0.6)], paddingBottomRight: [400, 70] });  // la playa corre bajo el panel izquierdo
   if (mobile) setCollapsed(true);
   update();
 }).catch(err => {
