@@ -1,6 +1,6 @@
 # DH Hub
 
-![Rayas de calentamiento de Puerto Rico, 1940–2025](assets/rayas-pr.png)
+![Vista aérea de sargazo acumulado en la orilla, con palmas y sus sombras sobre la arena](assets/portada.webp)
  
 A partir  del proyecto UPR Caribe Digital y como continuidad a ese esfuerzo de los pasados tres años, desarrollamos y lanzamos este verano el primer Centro de Humanidades Digitales en el Caribe hispano, llamado DH Hub (puedes ver algunas de nuestras iniciativas en Instagram). Este esfuerzo va encaminado a brindar acompañamiento a grupos comunitarios, profesores y bibliotecarios en la creación de proyectos digitales vinculados a las Humanidades Digitales a través de capacitaciones y apoyo técnico. 
  

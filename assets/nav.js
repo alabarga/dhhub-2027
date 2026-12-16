@@ -29,7 +29,7 @@
   nav.className = "site-nav";
   nav.setAttribute("aria-label", "Sitio");
   nav.innerHTML = `<a class="brand" href="${root}">DH Hub</a>` + links.map(([label, href, match]) =>
-    `<a href="${new URL(href, root)}"${match.some(m => here.startsWith(m)) ? ' aria-current="page"' : ""}>${label}</a>`
+    `<a href="${new URL(href, root)}"${match.some(m => here.startsWith(m)) ? ' aria-current="page"' : ""}${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`
   ).join("");
   document.body.prepend(nav);
   // Los mapas a pantalla completa (Leaflet) recalculan su tamaño al encoger el contenedor.

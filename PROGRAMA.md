@@ -80,7 +80,7 @@ Estas son propuestas de partida, no un menú cerrado. Cada una tiene un [ejemplo
 
 **VIERNES 6 DE AGOSTO**
 
-8:30 A.M. - 12:00 P.M. Visita a proyectos de los colectivos (Ciénaga Las Cucharillas, Piñones) | Fotografía repetida y registro in situ
+8:30 A.M. - 12:00 P.M. Visita a proyectos de los colectivos (Ciénaga Las Cucharillas, Piñones) · Fotografía repetida y registro in situ
 
 12:00 - 1:00 P.M. Almuerzo
 
