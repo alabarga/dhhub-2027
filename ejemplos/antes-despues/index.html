@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes y después desde el satélite · Archivo climático invisible</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .sel-row { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; margin: 4px 0 14px; }
+  .sel-row label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600;
+    letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .sel-row select { font: 14px var(--sans); padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: #fff; color: var(--ink); min-width: 250px; }
+  .sel-row .chip { align-self: end; }
+  .wrap { position: relative; }
+  #map { height: 580px; border-radius: 8px; background: #1d2433; }
+  .viz .leaflet-container svg { width: auto; height: auto; display: inline; } /* anula .viz svg de style.css */
+  /* divisor: un input range nativo (accesible con teclado) cuyo único elemento interactivo es el tirador */
+  #swipe { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; z-index: 800;
+    background: transparent; pointer-events: none; -webkit-appearance: none; appearance: none; }
+  #swipe::-webkit-slider-runnable-track { background: transparent; height: 100%; }
+  #swipe::-moz-range-track { background: transparent; }
+  #swipe::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; cursor: ew-resize;
+    width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 0; margin-top: 270px;
+    box-shadow: 0 1px 6px rgba(0,0,0,.45); }
+  #swipe::-moz-range-thumb { pointer-events: auto; cursor: ew-resize; width: 40px; height: 40px;
+    border-radius: 50%; background: #fff; border: 0; box-shadow: 0 1px 6px rgba(0,0,0,.45); }
+  #swipe:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--accent-3); }
+  .line { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #fff; z-index: 790;
+    pointer-events: none; box-shadow: 0 0 6px rgba(0,0,0,.5); }
+  .tag { position: absolute; top: 12px; z-index: 805; background: rgba(29, 36, 51, .88); color: #fff;
+    padding: 7px 11px; border-radius: 8px; font-size: 13px; line-height: 1.3; pointer-events: none; max-width: 42%; }
+  .tag b { font-size: 15px; font-weight: 600; display: block; }
+  .tag.l { left: 12px; } .tag.r { right: 12px; text-align: right; }
+  .caption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; margin-top: 14px; }
+  .caption h3 { font: 700 20px/1.3 var(--serif); margin: 0 0 4px; }
+  .caption p { margin: 0; color: #333b4a; max-width: 760px; }
+  .caption .grupo { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+  .caption .meta { font-size: 13px; color: var(--muted); text-align: right; white-space: nowrap; }
+  .btn-link { font: 500 13px var(--sans); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+  @media (max-width: 760px) {
+    #map { height: 440px; }
+    #swipe::-webkit-slider-thumb { margin-top: 200px; }
+    .sel-row select { min-width: 0; width: 100%; }
+    .sel-row label { flex: 1 1 100%; }
+    .caption { grid-template-columns: 1fr; }
+    .caption .meta { text-align: left; }
+    .tag { font-size: 12px; } .tag b { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <a class="back" href="../">← Ejemplos</a>
+  <p class="kicker">Comparación satelital · 2014 → hoy</p>
+  <h1>Antes y después desde el satélite</h1>
+  <p class="lede">Seis lugares ligados a los grupos comunitarios invitados: manglares, playas de anidaje, costas que se erosionan y bosque cársico.
+    Elige un lugar y dos fechas, y arrastra el divisor para ver qué cambió.</p>
+</header>
+
+<main>
+  <figure class="viz">
+    <div class="controls" id="lugares" role="group" aria-label="Lugar"></div>
+    <div class="sel-row">
+      <label>Izquierda (antes)<select id="izq"></select></label>
+      <label>Derecha (después)<select id="der"></select></label>
+      <button class="chip" id="maria" type="button" title="Última imagen antes y primera después de septiembre de 2017">Antes / después de María</button>
+      <button class="chip" id="extremos" type="button">Más antigua / más reciente</button>
+    </div>
+    <div class="wrap" id="wrap">
+      <div id="map" role="region" aria-label="Mapa de comparación"></div>
+      <div class="line" id="line"></div>
+      <div class="tag l" id="tagL"></div>
+      <div class="tag r" id="tagR"></div>
+      <input type="range" id="swipe" min="0" max="1" step="0.001" value="0.5" aria-label="Posición del divisor entre la imagen de la izquierda y la de la derecha">
+    </div>
+    <div class="caption">
+      <div>
+        <div class="grupo" id="grupo"></div>
+        <h3 id="titulo"></h3>
+        <p id="texto"></p>
+      </div>
+      <div class="meta" id="meta"></div>
+    </div>
+    <figcaption>Cada fecha es una versión del archivo Esri World Imagery Wayback. Solo se listan las versiones cuya imagen cambia en este lugar.
+      Entre paréntesis va la fecha de captura de la imagen en el centro del mapa (puede diferir en los bordes). Arrastra el círculo blanco o usa las flechas del teclado sobre él.</figcaption>
+  </figure>
+</main>
+
+<section class="notes">
+  <h2>Cómo leerlo</h2>
+  <ul>
+    <li><strong>Agua y vegetación:</strong> el mangle se ve verde oscuro y uniforme. Los claros grises o marrones suelen ser árboles defoliados (por ejemplo, tras el huracán María), relleno o terreno desmontado.</li>
+    <li><strong>Línea de costa:</strong> compara el ancho de la franja de arena frente a un elemento fijo (una casa, una carretera, una escollera). Ten en cuenta la marea y el oleaje del día de la foto.</li>
+    <li><strong>Precaución:</strong> las imágenes tienen distinta resolución, hora, ángulo y georreferenciación. Sirven para ver y conversar, no para medir. Para medir, se usan ortofotos rectificadas y trabajo de campo.</li>
+  </ul>
+
+  <h2>Idea para el Instituto</h2>
+  <div class="callout">
+    <p><strong>Leer el paisaje con quienes lo habitan.</strong> Cada grupo elige su lugar y dos fechas. La imagen satelital no muestra lo que vive en el suelo:
+      dónde anidó el tinglar, por dónde vuelan los murciélagos al salir de la cueva, qué aves volvieron a la ciénaga. Esa memoria la aportan las comunidades.
+      Sobre el comparador se pueden añadir marcadores con testimonios, sonidos (en continuidad con la cohorte de 2026) y fotos propias.</p>
+    <p>Siguiendo el modelo poscustodial, las capas que cada grupo cree (anotaciones, entrevistas, conteos de nidos) son suyas: las publica en su propio sitio o
+      en este mismo formato, y decide qué datos sensibles, como la ubicación exacta de nidos o refugios, quedan fuera del mapa público.</p>
+  </div>
+
+  <h2>Datos</h2>
+  <ul>
+    <li><strong>Imágenes:</strong> <a href="https://livingatlas.arcgis.com/wayback/">Esri World Imagery Wayback</a>, el archivo de todas las versiones publicadas de
+      World Imagery desde febrero de 2014 (fuentes: Maxar, Earthstar Geographics, USDA, USGS y otros). Las teselas se cargan en vivo desde los servidores de Esri y están
+      sujetas a sus <a href="https://www.esri.com/en-us/legal/terms/full-master-agreement">términos de uso</a> (uso no comercial y con atribución).</li>
+    <li><strong>Versiones por lugar:</strong> <code>data/wayback.json</code>, generado por <code>obtener_datos.py</code> (solo biblioteca estándar de Python).
+      El script recorre las versiones con el servicio <em>tilemap</em> de Wayback para quedarse con las que cambian en cada punto, y consulta la capa de metadatos de cada versión para obtener la fecha de captura.
+      Fecha de obtención: <span id="fecha">—</span>.</li>
+    <li><strong>Inspiración:</strong> <a href="https://costavispr.com/">CostaVisPR</a>, un comparador de la costa de Puerto Rico con fotos aéreas desde 1930.</li>
+  </ul>
+</section>
+
+<footer class="page-foot">DH Hub · Instituto de Verano 2027 · Archivo climático invisible</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// Texto por lugar: qué mirar
+const TEXTOS = {
+  "cucharillas": "Último gran humedal de la bahía de San Juan, entre Cataño y Guaynabo. Mira el borde entre el mangle y la ciudad (relleno, urbanizaciones, carreteras), los canales y las láminas de agua que se ensanchan tras las lluvias. El Corredor del Yaguazo trabaja para restaurar esta ciénaga, que sirve de refugio a aves acuáticas y amortigua las inundaciones de los barrios vecinos.",
+  "pinones": "El bosque de mangle más extenso de Puerto Rico, entre la laguna de Piñones y el mar. Compara la copa del manglar antes y después del huracán María (septiembre de 2017): las manchas grises son árboles defoliados o caídos. Observa también la franja costera junto a la PR-187, expuesta al oleaje.",
+  "el-unico": "Playa del norte de Dorado (Mameyal) donde Chelonia vigila los nidos de tinglar (Dermochelys coriacea). Fíjate en el ancho de la arena, la vegetación de la duna y las construcciones cerca de la orilla: menos playa y más luz artificial significan menos lugares seguros para anidar. Pulsa «Antes / después de María» para ver los humedales detrás de la playa, pardos tras el huracán.",
+  "cueva-indio": "Costa de eolianita (duna fosilizada) en Islote, Arecibo, con cuevas, arcos y petroglifos taínos. Mira cómo el mar recorta la roca, los senderos y estacionamientos que se abren sobre ella y el avance o retroceso de la vegetación costera. Con «Antes / después de María» se ve la vegetación quemada por el viento salino en 2017.",
+  "cabachuelas": "Reserva Natural en el karso del norte, en Morovis: mogotes, cuevas y bosque, hábitat de murciélagos. Compara la cobertura del bosque tras María y los bordes de la reserva, donde aparecen desmontes, caminos y construcciones.",
+  "rincon": "Uno de los tramos con erosión costera más severa de Puerto Rico. Compara el ancho de la playa frente a edificios, piscinas y escolleras, y las estructuras dañadas o protegidas con rocas después de María.",
+};
+const CORTO = { "cucharillas": "Las Cucharillas", "pinones": "Piñones", "el-unico": "Playa El Único",
+  "cueva-indio": "Cueva del Indio", "cabachuelas": "Las Cabachuelas", "rincon": "Rincón" };
+const MARIA = "2017-09-20";
+
+const map = L.map("map", { zoomSnap: .5, maxZoom: 18, minZoom: 12, zoomControl: false });
+L.control.zoom({ position: "bottomleft" }).addTo(map);
+map.createPane("izq").style.zIndex = 210;
+map.createPane("der").style.zIndex = 220;
+const L_ATTR = 'Imágenes: <a href="https://livingatlas.arcgis.com/wayback/">Esri World Imagery Wayback</a> (Esri, Maxar, Earthstar Geographics y otros)';
+const labels = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+  { pane: "overlayPane", opacity: .75, maxZoom: 18 }).addTo(map);
+let capaL = null, capaR = null, lugar = null, datos = null;
+
+const tpl = u => u.replace("{level}", "{z}").replace("{row}", "{y}").replace("{col}", "{x}");
+const fmt = d => { const [y, m, dd] = d.split("-"); return `${+dd} ${["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][m - 1]} ${y}`; };
+const etiqueta = v => `${fmt(v.version)}${v.captura ? ` (imagen ${fmt(v.captura)})` : ""}`;
+const fechaReal = v => v.captura || v.version;
+
+function capa(v, pane) {
+  return L.tileLayer(tpl(v.url), { pane, maxZoom: 18, maxNativeZoom: 18, attribution: L_ATTR });
+}
+
+function clip() {
+  const r = +document.getElementById("swipe").value, size = map.getSize();
+  const nw = map.containerPointToLayerPoint([0, 0]), se = map.containerPointToLayerPoint(size);
+  const x = nw.x + size.x * r;
+  map.getPane("izq").style.clip = `rect(${nw.y}px, ${x}px, ${se.y}px, ${nw.x}px)`;
+  map.getPane("der").style.clip = `rect(${nw.y}px, ${se.x}px, ${se.y}px, ${x}px)`;
+  const px = size.x * r;
+  document.getElementById("line").style.left = px + "px";
+}
+
+function setVersion(lado, num) {
+  const v = lugar.versiones.find(v => v.num === +num);
+  if (lado === "izq") { if (capaL) map.removeLayer(capaL); capaL = capa(v, "izq").addTo(map); }
+  else { if (capaR) map.removeLayer(capaR); capaR = capa(v, "der").addTo(map); }
+  document.getElementById(lado).value = v.num;
+  const tag = document.getElementById(lado === "izq" ? "tagL" : "tagR");
+  tag.innerHTML = `<b>${v.captura ? fmt(v.captura) : fmt(v.version)}</b>${v.captura ? "Imagen capturada" : "Versión"}${v.captura ? ` · versión ${fmt(v.version)}` : ""}`;
+  const a = lugar.versiones.find(v => v.num === +document.getElementById("izq").value);
+  const b = lugar.versiones.find(v => v.num === +document.getElementById("der").value);
+  if (a && b) document.getElementById("meta").innerHTML =
+    `${lugar.versiones.length} imágenes distintas aquí<br>Separación: ${((new Date(fechaReal(b)) - new Date(fechaReal(a))) / 3.156e10).toFixed(1)} años`;
+}
+
+function par(tipo) {
+  const vs = lugar.versiones.slice().sort((a, b) => fechaReal(a).localeCompare(fechaReal(b)));
+  let a = vs[0], b = vs[vs.length - 1];
+  if (tipo === "maria") {
+    const antes = vs.filter(v => fechaReal(v) < MARIA), desp = vs.filter(v => fechaReal(v) >= MARIA);
+    if (antes.length && desp.length) { a = antes[antes.length - 1]; b = desp[0]; }
+  }
+  setVersion("izq", a.num); setVersion("der", b.num);
+  document.getElementById("maria").classList.toggle("active", tipo === "maria");
+  document.getElementById("extremos").classList.toggle("active", tipo !== "maria");
+}
+
+// Varias versiones de Wayback pueden repetir la misma imagen en el centro del mapa:
+// se deja una por fecha de captura (la versión más reciente, con el último procesado de Esri).
+function unicas(vs) {
+  const vistas = new Set();
+  return vs.slice().sort((a, b) => b.version.localeCompare(a.version))
+    .filter(v => !v.captura || (!vistas.has(v.captura) && vistas.add(v.captura)));
+}
+
+function setLugar(id) {
+  lugar = Object.assign({}, datos.lugares.find(l => l.id === id));
+  lugar.versiones = unicas(lugar.versiones);
+  document.querySelectorAll("#lugares .chip").forEach(b => b.classList.toggle("active", b.dataset.id === id));
+  const vs = lugar.versiones.slice().sort((a, b) => fechaReal(a).localeCompare(fechaReal(b)));
+  for (const s of ["izq", "der"]) document.getElementById(s).innerHTML = vs.map(v => `<option value="${v.num}">${etiqueta(v)}</option>`).join("");
+  const conMaria = vs.some(v => fechaReal(v) < MARIA) && vs.some(v => fechaReal(v) >= MARIA);
+  document.getElementById("maria").disabled = !conMaria;
+  document.getElementById("maria").style.opacity = conMaria ? 1 : .4;
+  map.setView([lugar.lat, lugar.lon], lugar.zoom);
+  par(lugar.par || "extremos");
+  document.getElementById("grupo").textContent = `${lugar.municipio} · ${lugar.grupo}`;
+  document.getElementById("titulo").textContent = lugar.nombre;
+  document.getElementById("texto").textContent = TEXTOS[id] || "";
+  history.replaceState(null, "", "#" + id);
+}
+
+document.getElementById("swipe").addEventListener("input", clip);
+map.on("move zoom resize", clip);
+document.getElementById("izq").onchange = e => { setVersion("izq", e.target.value); document.querySelectorAll("#maria,#extremos").forEach(b => b.classList.remove("active")); };
+document.getElementById("der").onchange = e => { setVersion("der", e.target.value); document.querySelectorAll("#maria,#extremos").forEach(b => b.classList.remove("active")); };
+document.getElementById("maria").onclick = () => par("maria");
+document.getElementById("extremos").onclick = () => par("extremos");
+
+fetch("data/wayback.json").then(r => r.json()).then(d => {
+  datos = d;
+  document.getElementById("fecha").textContent = d.obtenido;
+  document.getElementById("lugares").innerHTML = d.lugares.map(l =>
+    `<button class="chip" type="button" data-id="${l.id}">${CORTO[l.id] || l.nombre}</button>`).join("");
+  document.querySelectorAll("#lugares .chip").forEach(b => b.onclick = () => setLugar(b.dataset.id));
+  const h = location.hash.slice(1);
+  setLugar(d.lugares.some(l => l.id === h) ? h : d.lugares[0].id);
+  clip();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mensajeras del humedal · Migración de aves · DH Hub</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .viz { position: relative; }
+  .layout { display: grid; grid-template-columns: 250px 1fr; gap: 22px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  .side .controls { flex-direction: column; align-items: stretch; gap: 6px; }
+  .side .chip { text-align: left; }
+  .side h3 { font: 600 13px var(--sans); margin: 18px 0 2px; }
+  .side .hint { font-size: 12px; color: var(--muted); margin: 0 0 6px; line-height: 1.4; }
+  #pulse { display: block; width: 100%; height: auto; overflow: visible; }
+  .chip .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .chip.active .dot { box-shadow: 0 0 0 2px #fff; }
+  .chip em { display: block; font-style: italic; opacity: .7; font-weight: 400; font-size: 12px; margin-left: 16px; }
+  .playbar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 10px; }
+  .playbar button { font: 600 13px var(--sans); padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--ink); background: var(--ink); color: #fff; min-width: 118px; }
+  .slider { flex: 1 1 300px; min-width: 240px; }
+  .slider input { width: 100%; margin: 0; }
+  .ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); padding: 0 2px; }
+  .ramp { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .ramp i { display: inline-block; width: 120px; height: 10px; border-radius: 3px; }
+  .land { fill: #ebe8e1; }
+  .ocean { fill: #f3f6f8; }
+  .borders { fill: none; stroke: #fff; stroke-width: .7; }
+  .coast { fill: none; stroke: #a9a59b; stroke-width: .5; }
+  .graticule { fill: none; stroke: #e3e7ea; stroke-width: .5; }
+  .density { mix-blend-mode: multiply; }
+  .pr { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+  .lab { font: 600 16px var(--sans); fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+  .month-big { font: 700 58px var(--serif); fill: var(--ink); }
+  .month-sub { font: 17px var(--sans); fill: var(--muted); }
+  .halo { paint-order: stroke; stroke: #f3f6f8; stroke-width: 4px; stroke-linejoin: round; }
+  details { margin-top: 14px; font-size: 14px; }
+  details table { border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  details th, details td { padding: 3px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+  details th:first-child, details td:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <a class="back" href="../">← Ejemplos</a>
+  <p class="kicker">Seres vivos no humanos · Visualización animada</p>
+  <h1>Mensajeras del humedal: el pulso migratorio hacia Puerto Rico</h1>
+  <p class="lede">Cada otoño, aves que anidan en los bosques de Norteamérica cruzan el continente y el mar hasta
+    los manglares y humedales del Caribe, como la Ciénaga Las Cucharillas. Este mapa anima doce meses de
+    observaciones ciudadanas para mostrar esa marea de vida que llega y se va.</p>
+</header>
+
+<main>
+  <figure class="viz">
+    <div class="layout">
+    <div class="side">
+      <div class="controls" id="chips" role="group" aria-label="Especie"></div>
+      <h3>Pulso migratorio en el Caribe insular</h3>
+      <p class="hint">% de los registros de cada especie que están en las Antillas y Bahamas, por mes. Haz clic en un mes para verlo en el mapa.</p>
+      <svg id="pulse" viewBox="0 0 250 150" role="img" aria-label="Gráfica de líneas: porcentaje de registros en el Caribe insular por mes y especie"></svg>
+    </div>
+    <div>
+    <svg id="map" viewBox="0 0 1000 760" role="img" aria-label="Mapa animado de la densidad mensual de observaciones de la especie seleccionada en las Américas"></svg>
+    <div class="playbar">
+      <button id="play" type="button">▶ Reproducir</button>
+      <div class="slider">
+        <input id="month" type="range" min="0" max="11.99" step="0.01" value="0" aria-label="Mes">
+        <div class="ticks" aria-hidden="true"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div>
+      </div>
+      <span class="ramp">menos <i id="ramp"></i> más · densidad relativa del mes</span>
+    </div>
+    </div>
+    </div>
+    <figcaption>Superficie de densidad de registros de presencia en GBIF (muestra de 2019–2024, celdas de 1°),
+      <strong>normalizada mes a mes</strong> y con niveles en escala logarítmica: cada mes muestra dónde se concentra la especie respecto al total de ese
+      mes, no cuántas aves hay. Los registros dependen de dónde hay observadores (muchos más en EE. UU. y Canadá), así que
+      el Caribe y Sudamérica aparecen subrepresentados. Entre meses, el mapa interpola suavemente.</figcaption>
+    <details>
+      <summary>Ver tabla: % de registros en el Caribe insular por mes</summary>
+      <div id="table"></div>
+    </details>
+  </figure>
+</main>
+
+<section class="notes">
+  <h2>Datos</h2>
+  <p id="datos-texto">Registros de ocurrencia de <a href="https://www.gbif.org/">GBIF</a> (Global Biodiversity Information
+    Facility), obtenidos mediante su API pública. La mayoría provienen de
+    <a href="https://ebird.org/">eBird</a> (Cornell Lab of Ornithology) y de iNaturalist. Para cada especie, mes y año
+    (2019–2024) se tomaron hasta 600 registros con coordenadas y sin problemas geoespaciales, y se agregaron en
+    celdas de 1°. La gráfica del Caribe usa conteos exactos de GBIF (2015–2024): registros en las Antillas y Bahamas
+    divididos entre los registros en el área del mapa. El procesamiento es reproducible con
+    <a href="obtener_datos.py"><code>obtener_datos.py</code></a> (Python, sin dependencias).</p>
+  <p id="cita">Cita: GBIF.org, búsqueda de ocurrencias. Licencias de los registros: CC0 1.0, CC BY 4.0 y CC BY-NC 4.0
+    (uso no comercial para estos últimos). Mapa base: Natural Earth vía <a href="https://github.com/topojson/world-atlas">world-atlas</a>.
+    Referencia de diseño: los mapas de migración de National Geographic, basados en eBird Status &amp; Trends.</p>
+  <p><strong>Limitaciones.</strong> Son datos de presencia oportunistas, no conteos de población: reflejan el esfuerzo de
+    observación (más gente, más registros) tanto como la distribución de las aves. Normalizar por mes quita el efecto
+    estacional del número total de observadores, pero no el desequilibrio geográfico. Para abundancias relativas
+    corregidas por esfuerzo habría que usar eBird Status &amp; Trends (requiere clave de acceso).</p>
+
+  <h2>Idea para el Instituto</h2>
+  <div class="callout">
+    <p><strong>Las aves como mensajeras.</strong> Una reinita que pasa el invierno en la Ciénaga Las Cucharillas conecta
+      ese humedal de Cataño con bosques de Canadá o de Nueva Inglaterra: proteger el humedal es cuidar un tramo de un
+      viaje continental. Grupos como el Corredor del Yaguazo, que ya hace inventarios de aves con la Sociedad
+      Ornitológica Puertorriqueña, podrían convertir sus conteos comunitarios en listas de eBird. Así, sus datos
+      seguirían siendo suyos y a la vez se sumarían a este mapa.</p>
+    <p>Preguntas para una micropropuesta: ¿llegan antes o después las migratorias que hace veinte años? ¿Qué pasó con
+      ellas después de los huracanes Irma y María? ¿Cómo suena el humedal en octubre frente a junio? Un archivo vivo
+      del humedal puede combinar estos mapas con fotos, grabaciones y memorias del barrio.</p>
+  </div>
+</section>
+
+<footer class="page-foot">DH Hub · Instituto de Verano 2027 · Archivo climático invisible</footer>
+<div class="tooltip" id="tip"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script>
+const W = 1000, H = 760;
+const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const INI = ["E","F","M","A","M","J","J","A","S","O","N","D"];
+// Paleta categórica validada (orden fijo; el color sigue a la especie, nunca al rango)
+const COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"];
+const K = [0.006, 0.012, 0.025, 0.05, 0.1, 0.2, 0.4, 0.7]; // umbrales relativos al máximo del mes (escala logarítmica)
+const fmt = d3.format(",");
+const pct = v => d3.format(".1f")(v * 100) + " %";
+const tip = d3.select("#tip");
+
+const svg = d3.select("#map");
+const state = { sp: 0, t: 0, playing: false };
+
+Promise.all([
+  d3.json("data/migraciones.json"),
+  d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json"),
+]).then(([data, world]) => {
+  const species = data.especies;
+  species.forEach((s, i) => s.color = COLORS[i]);
+
+  // --- Proyección: cónica equivalente centrada en las Américas
+  const frame = [];
+  for (let lon = -124; lon <= -54; lon += 2) frame.push([lon, -12], [lon, 55]);
+  for (let lat = -12; lat <= 55; lat += 2) frame.push([-124, lat], [-54, lat]);
+  const proj = d3.geoConicEqualArea().parallels([0, 45]).rotate([90, 0])
+    .fitExtent([[0, 0], [W, H]], { type: "MultiPoint", coordinates: frame });
+  proj.clipExtent([[0, 0], [W, H]]);
+  const path = d3.geoPath(proj), pix = d3.geoPath();
+
+  const countries = topojson.feature(world, world.objects.countries);
+  svg.append("rect").attr("class", "ocean").attr("width", W).attr("height", H).attr("rx", 6);
+  svg.append("path").attr("class", "graticule").attr("d", path(d3.geoGraticule().step([10, 10])()));
+  svg.append("path").attr("class", "land").attr("d", path(countries));
+  svg.append("path").attr("class", "borders").attr("d", path(topojson.mesh(world, world.objects.countries, (a, b) => a !== b)));
+  const densG = svg.append("g").attr("class", "density");
+  svg.append("path").attr("class", "coast").attr("d", path(topojson.mesh(world, world.objects.countries, (a, b) => a === b)));
+
+  // Puerto Rico y la Ciénaga Las Cucharillas
+  const pr = countries.features.find(f => f.id === "630");
+  if (pr) svg.append("path").attr("class", "pr").attr("d", path(pr));
+  const [px, py] = proj([-66.13, 18.44]);
+  svg.append("line").attr("x1", px + 4).attr("y1", py + 3).attr("x2", px + 34).attr("y2", py + 30).attr("stroke", "#1d2433").attr("stroke-width", 1);
+  svg.append("text").attr("class", "lab").attr("x", px + 37).attr("y", py + 40).text("Puerto Rico");
+  svg.append("text").attr("class", "lab").attr("x", px + 37).attr("y", py + 58).style("font-weight", 400).style("font-size", "14px").text("Ciénaga Las Cucharillas");
+
+  // Rótulo del mes (sobre el Pacífico)
+  const monthT = svg.append("text").attr("class", "month-big halo").attr("x", 26).attr("y", 70);
+  const subT = svg.append("text").attr("class", "month-sub halo").attr("x", 28).attr("y", 98);
+  const sub2T = svg.append("text").attr("class", "month-sub halo").attr("x", 28).attr("y", 121);
+
+  // --- Datos proyectados por especie y mes (peso = fracción del total del mes)
+  species.forEach(s => {
+    s.frames = s.months.map(cells => {
+      const tot = d3.sum(cells, c => c[2]) || 1;
+      return cells.map(([lon, lat, n]) => { const [x, y] = proj([lon, lat]); return [x, y, n / tot]; });
+    });
+    s.lookup = s.months.map(cells => new Map(cells.map(c => [c[0] + "," + c[1], c[2]])));
+    s.share = s.caribe.map((c, i) => c / s.total[i]);
+  });
+
+  const ramp = (c) => {
+    const lo = d3.interpolateLab("#ffffff", c)(0.18), hi = d3.color(c).darker(0.9);
+    return d3.interpolateLab(lo, hi);
+  };
+
+  function drawMap() {
+    const s = species[state.sp], t = state.t;
+    const a = Math.floor(t) % 12, b = (a + 1) % 12, f = t - Math.floor(t);
+    const pts = f < 0.005 ? s.frames[a]
+      : s.frames[a].map(p => [p[0], p[1], p[2] * (1 - f)]).concat(s.frames[b].map(p => [p[0], p[1], p[2] * f]));
+    const dens = d3.contourDensity().x(d => d[0]).y(d => d[1]).weight(d => d[2])
+      .size([W, H]).cellSize(4).bandwidth(15).contours(pts);
+    const col = ramp(s.color);
+    densG.selectAll("path").data(K).join("path")
+      .attr("d", k => pix(dens(k * dens.max)))
+      .attr("fill", (k, i) => col(i / (K.length - 1)));
+    const m = Math.round(t) % 12;
+    monthT.text(MESES[m]);
+    subT.text(`${s.es} (${s.sci})`);
+    sub2T.text(`${fmt(s.used[m])} registros en la muestra · ${pct(s.share[m])} en el Caribe insular`);
+    d3.select("#month").property("value", t);
+    cursor.attr("transform", `translate(${ix(t % 12)},0)`);
+  }
+
+  // --- Recuadro: pulso en el Caribe insular
+  const iw = 214, ih = 124;
+  const inset = d3.select("#pulse").append("g").attr("transform", "translate(2,4)");
+  const ix = d3.scaleLinear().domain([0, 11]).range([0, iw]);
+  const ymax = Math.ceil(d3.max(species, s => d3.max(s.share)) * 10) / 10;
+  const iy = d3.scaleLinear().domain([0, ymax]).nice(4).range([ih, 6]);
+  inset.append("g").attr("class", "grid").call(d3.axisLeft(iy).ticks(4).tickSize(-iw).tickFormat(""))
+    .call(g => g.select(".domain").remove()).selectAll("line").style("stroke-dasharray", "none");
+  inset.append("g").attr("class", "axis").attr("transform", `translate(${iw},0)`)
+    .call(d3.axisRight(iy).ticks(4).tickSize(0).tickPadding(4).tickFormat(d => d * 100 + "%"))
+    .call(g => g.select(".domain").remove());
+  inset.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`)
+    .call(d3.axisBottom(ix).ticks(12).tickSize(3).tickFormat(i => INI[i]));
+  const line = d3.line().x((d, i) => ix(i)).y(d => iy(d)).curve(d3.curveMonotoneX);
+  const lines = inset.append("g").selectAll("path").data(species).join("path")
+    .attr("fill", "none").attr("stroke", s => s.color).attr("stroke-linejoin", "round").attr("d", s => line(s.share));
+  const cursor = inset.append("line").attr("y1", 0).attr("y2", ih).attr("stroke", "#1d2433").attr("stroke-width", 1);
+  const hoverLine = inset.append("line").attr("y1", 0).attr("y2", ih).attr("stroke", "#5b6475").attr("stroke-width", 1).style("opacity", 0);
+  inset.append("rect").attr("width", iw + 10).attr("x", -5).attr("height", ih).attr("fill", "transparent").style("cursor", "pointer")
+    .on("pointermove", (e) => {
+      const i = Math.max(0, Math.min(11, Math.round(ix.invert(d3.pointer(e)[0]))));
+      hoverLine.attr("x1", ix(i)).attr("x2", ix(i)).style("opacity", 1);
+      tip.style("opacity", 1).style("left", e.clientX + 14 + "px").style("top", e.clientY - 10 + "px")
+        .html(`<strong>${MESES[i]}</strong> · en el Caribe insular<br>` + species.map(s =>
+          `<span style="color:${s.color}">●</span> ${s.es}: ${pct(s.share[i])}`).join("<br>"));
+    })
+    .on("pointerleave", () => { hoverLine.style("opacity", 0); tip.style("opacity", 0); })
+    .on("click", (e) => { stop(); state.t = Math.max(0, Math.min(11, Math.round(ix.invert(d3.pointer(e)[0])))); drawMap(); });
+
+  // --- Selector de especie (los chips hacen de leyenda)
+  const chips = d3.select("#chips").selectAll("button").data(species).join("button")
+    .attr("class", "chip").attr("type", "button")
+    .html(s => `<span class="dot" style="background:${s.color}"></span>${s.es}<em>${s.sci}</em>`)
+    .on("click", (e, s) => select(species.indexOf(s)));
+  function select(i) {
+    state.sp = i;
+    chips.classed("active", (s, j) => j === i).attr("aria-pressed", (s, j) => j === i);
+    lines.attr("stroke-width", (s, j) => j === i ? 2.5 : 1.2).attr("stroke-opacity", (s, j) => j === i ? 1 : .45);
+    lines.filter((s, j) => j === i).raise();
+    cursor.raise();
+    d3.select("#ramp").style("background", `linear-gradient(90deg, ${d3.range(0, 1.01, .25).map(ramp(species[i].color)).join(",")})`);
+    drawMap();
+  }
+
+  // --- Información al pasar el cursor sobre el mapa
+  svg.on("pointermove", (e) => {
+    const [x, y] = d3.pointer(e);
+    const ll = proj.invert([x, y]);
+    const s = species[state.sp], m = Math.round(state.t) % 12;
+    const key = ll && (Math.floor(ll[0]) + 0.5) + "," + (Math.floor(ll[1]) + 0.5);
+    const n = ll && s.lookup[m].get(key);
+    if (!n) { tip.style("opacity", 0); return; }
+    const lat = Math.floor(ll[1]), lon = Math.floor(ll[0]);
+    tip.style("opacity", 1).style("left", e.clientX + 14 + "px").style("top", e.clientY - 10 + "px")
+      .html(`<strong>Celda ${Math.abs(lat)}°${lat < 0 ? "S" : "N"}, ${Math.abs(lon)}°O</strong><br>${MESES[m]}: ${fmt(n)} registros de ${s.es}<br>${pct(n / s.used[m])} de la muestra del mes`);
+  }).on("pointerleave", () => tip.style("opacity", 0));
+
+  // --- Animación
+  let last = null;
+  const playBtn = d3.select("#play");
+  function tick(now) {
+    if (!state.playing) return;
+    if (last !== null) state.t = (state.t + (now - last) / 1000 * 0.7) % 12; // 0,7 meses por segundo
+    last = now;
+    drawMap();
+    requestAnimationFrame(tick);
+  }
+  function play() { state.playing = true; last = null; playBtn.text("❚❚ Pausa"); requestAnimationFrame(tick); }
+  function stop() { state.playing = false; playBtn.text("▶ Reproducir"); }
+  playBtn.on("click", () => state.playing ? stop() : play());
+  d3.select("#month").on("input", function () { stop(); state.t = +this.value; drawMap(); });
+
+  // --- Tabla accesible
+  d3.select("#table").html(`<table><thead><tr><th>Especie</th>${INI.map((d, i) => `<th>${MESES[i].slice(0, 3)}</th>`).join("")}</tr></thead><tbody>` +
+    species.map(s => `<tr><td>${s.es}</td>${s.share.map(v => `<td>${(v * 100).toFixed(1)}</td>`).join("")}</tr>`).join("") + "</tbody></table>");
+
+  d3.select("#cita").html(`Cita: GBIF.org (${data.fecha}), búsqueda de ocurrencias,
+    taxonKeys ${species.map(s => `<a href="https://www.gbif.org/species/${s.key}">${s.key}</a> (<i>${s.sci}</i>)`).join(", ")}.
+    ${fmt(d3.sum(species, s => d3.sum(s.used)))} registros de ${data.n_datasets} conjuntos de datos en la muestra espacial.
+    Licencias de los registros: CC0 1.0, CC BY 4.0 y CC BY-NC 4.0 (estos últimos solo para uso no comercial).
+    Mapa base: Natural Earth vía <a href="https://github.com/topojson/world-atlas">world-atlas</a>.
+    Referencia de diseño: los mapas de migración de National Geographic, basados en eBird Status &amp; Trends.`);
+
+  select(0);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && new URLSearchParams(location.search).has("play")) play();
+});
+</script>
+</body>
+</html>

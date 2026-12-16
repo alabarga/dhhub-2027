@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tinglar Dorado 2024 · Nidos en Playa El Único · DH Hub</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  :root {
+    --s-hatched: #1baf7a;   /* eclosionó */
+    --s-unhatched: #eb6834; /* no eclosionó */
+    --s-flooded: #2a78d6;   /* inundado */
+    --s-unknown: #9a988f;   /* sin registro */
+    --bar: #0f766e;
+  }
+  #map { position: fixed; inset: 0; background: #0b1a24; }
+
+  .panel-left { top: 16px; left: 16px; width: 340px; }
+  .panel-right {
+    top: 16px; right: 16px; width: 360px; padding: 0;
+    max-height: calc(100vh - 56px); display: flex; flex-direction: column;
+  }
+  .panel-left .kicker { margin: 10px 0 2px; font-size: 11px; }
+  .panel-left h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .sub em { font-style: italic; }
+
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; }
+  .kpi .v { font: 600 24px/1.15 var(--sans); letter-spacing: -.01em; }
+  .kpi .l { font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .kpi .n { font-size: 11px; color: var(--muted); }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; min-height: 28px; }
+  .filters .hint { font-size: 12px; color: var(--muted); }
+  .chip.f { font-size: 12px; padding: 3px 10px; background: #eef6f4; border-color: #cfe5e0; }
+  .chip.f::after { content: " ×"; color: var(--muted); }
+  .row-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .btn {
+    font: 500 13px var(--sans); padding: 6px 12px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn:disabled { opacity: .45; cursor: default; color: var(--ink); border-color: var(--line); }
+
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px; border-bottom: 1px solid var(--line); cursor: pointer; user-select: none;
+  }
+  .panel-head strong { font-size: 14px; }
+  .panel-head span { font-size: 12px; color: var(--muted); }
+  .panel-body { overflow-y: auto; padding: 4px 16px 14px; }
+  .panel-right.collapsed .panel-body { display: none; }
+  .panel-right.collapsed .panel-head { border-bottom: 0; }
+  .chart h3 { font: 600 13px var(--sans); margin: 14px 0 2px; }
+  .chart p { margin: 0 0 6px; font-size: 12px; color: var(--muted); }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart .row, .chart .col { cursor: pointer; }
+  .chart .row:hover .hit, .chart .col:hover .hit { fill: rgba(15, 118, 110, .07); }
+  .chart .lbl { font: 12px var(--sans); fill: var(--ink); }
+  .chart .val { font: 600 12px var(--sans); fill: var(--ink); }
+  .chart .tick { font: 11px var(--sans); fill: var(--muted); }
+  .chart .base { stroke: #c3c2b7; }
+  .chart .gridl { stroke: #ecebe6; }
+  .chart .sel-mark { fill: var(--ink); }
+
+  /* Marcadores y etiquetas del mapa */
+  .area-label {
+    font: 600 11px var(--sans); color: #fff; letter-spacing: .06em; text-transform: uppercase;
+    text-shadow: 0 1px 3px rgba(0,0,0,.9); white-space: nowrap;
+  }
+  .leaflet-popup-content { font: 13px/1.45 var(--sans); margin: 12px 14px; min-width: 220px; }
+  .pop h4 { margin: 0 0 2px; font: 700 16px var(--serif); }
+  .pop .st { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .pop .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .pop dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; }
+  .pop dt { color: var(--muted); }
+  .pop dd { margin: 0; font-weight: 500; }
+  .pop .obs { margin: 8px 0 0; padding-top: 6px; border-top: 1px solid var(--line); font-style: italic; color: #333b4a; }
+  .leaflet-tooltip.nest-tip { font: 12px var(--sans); padding: 4px 8px; }
+
+  /* Panel informativo */
+  .info {
+    display: none; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1100;
+    width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto;
+    padding: 20px 24px; background: #fff;
+  }
+  .info.open { display: block; }
+  .info h2 { margin: 0 0 8px; font-size: 20px; }
+  .info h3 { font: 600 14px var(--sans); margin: 16px 0 4px; }
+  .info p { margin: 0 0 8px; font-size: 14px; color: #333b4a; }
+  .info .callout { font-size: 14px; margin: 12px 0 0; }
+  .info .close { position: absolute; top: 12px; right: 12px; }
+  .scrim { display: none; position: fixed; inset: 0; z-index: 1050; background: rgba(20,24,33,.35); }
+  .scrim.open { display: block; }
+
+  @media (max-width: 760px) {
+    .panel-left { top: 8px; left: 8px; right: 8px; width: auto; padding: 10px 12px; }
+    .panel-left h1 { font-size: 20px; }
+    .panel-left .kicker, .sub { display: none; }
+    .kpis { grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 6px; }
+    .kpi { padding: 5px 6px; }
+    .kpi .v { font-size: 16px; }
+    .kpi .l { font-size: 10px; }
+    .kpi .n { display: none; }
+    .filters { margin-top: 6px; min-height: 0; }
+    .filters .hint { display: none; }
+    .row-actions { margin-top: 6px; }
+    .panel-right { top: auto; bottom: 28px; left: 8px; right: 8px; width: auto; max-height: 52vh; }
+    .leaflet-bottom.leaflet-left { display: none; }
+  }
+</style>
+</head>
+<body class="full">
+<div id="map" role="region" aria-label="Mapa de nidos de tinglar en Playa El Único, Dorado"></div>
+
+<section class="overlay-panel panel-left">
+  <a class="back" href="../">← Ejemplos</a>
+  <p class="kicker">Archivo climático invisible · Chelonia</p>
+  <h1>Tinglar Dorado 2024</h1>
+  <p class="sub">Nidos de tinglar (<em>Dermochelys coriacea</em>) marcados por voluntarios de Chelonia en Playa El Único, Dorado, de marzo a agosto.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="filters" id="filters"></div>
+  <div class="row-actions">
+    <button class="btn" id="clear" disabled>Limpiar filtros</button>
+    <button class="btn" id="open-info">ⓘ Sobre estos datos</button>
+  </div>
+</section>
+
+<section class="overlay-panel panel-right" id="charts">
+  <div class="panel-head" id="charts-head" role="button" tabindex="0" aria-expanded="true">
+    <strong>Explorar la temporada</strong><span id="charts-toggle">Ocultar ▴</span>
+  </div>
+  <div class="panel-body">
+    <div class="chart"><h3>Resultado del nido</h3><p>Leyenda del mapa. Haz clic para filtrar.</p><div id="c-estado"></div></div>
+    <div class="chart"><h3>Reportes por área de la playa</h3><p>De oeste (A) a este (C).</p><div id="c-area"></div></div>
+    <div class="chart"><h3>Reportes por semana de marcado</h3><p>Puedes seleccionar varias semanas.</p><div id="c-semana"></div></div>
+    <div class="chart"><h3>Tipo de reporte</h3><p>Los posibles aparecen en el mapa como círculos huecos.</p><div id="c-tipo"></div></div>
+  </div>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<section class="overlay-panel info" id="info" role="dialog" aria-modal="true" aria-labelledby="info-title">
+  <button class="btn close" id="close-info" aria-label="Cerrar">✕</button>
+  <h2 id="info-title">Sobre estos datos</h2>
+  <h3>Fuente</h3>
+  <p>Datos de <a href="https://www.cheloniapr.org/" target="_blank" rel="noopener">Chelonia</a>, Proyecto Tinglar Dorado, temporada 2024. Se tomaron de la capa pública
+    «Nidos 2024_results» (Survey123 / ArcGIS Online), la misma que alimenta su
+    <a href="https://www.arcgis.com/apps/dashboards/dde152ee99174925ad3a11bcd3b31ff1" target="_blank" rel="noopener">panel original</a>.
+    Fecha de descarga: <span id="obtenido"></span> (con <a href="obtener_datos.py">obtener_datos.py</a>). Hay <span id="nreg"></span> registros: nidos confirmados y reportes de posibles nidos.
+    Quitamos los nombres de los voluntarios. Puedes <a href="data/nidos_2024.geojson" download>descargar el GeoJSON</a>.</p>
+  <h3>Cómo leer las cifras</h3>
+  <p><strong>Éxito de eclosión</strong>: promedio del porcentaje registrado en los nidos que tienen inventario.
+    <strong>Neonatos liberados</strong>: suma de crías vivas que se encontraron en el inventario del nido.
+    Cada semana corresponde a la fecha de marcado. Las cifras coinciden con las del panel de Chelonia (171 nidos, 100 eclosiones, 43.2 %, 541 neonatos).
+    Solo la temporada 2024 está publicada como capa abierta. Las páginas de 2022, 2023 y 2025 no enlazan ningún panel.</p>
+  <h3>Prototipo pendiente de aprobación</h3>
+  <p>Proponemos un rediseño del panel de Chelonia, y aún falta su aprobación. DH Hub trabaja con un modelo poscustodial:
+    los datos pertenecen a Chelonia y a la comunidad que los produce. DH Hub no los custodia y solo los publicará en esta forma si el grupo da su consentimiento.</p>
+  <p class="callout"><strong>Idea para el Instituto:</strong> comparar varias temporadas (2022–2025) cuando Chelonia abra esas capas, y cruzar los nidos
+    con la línea de costa histórica (erosión) y con la contaminación lumínica nocturna. La pregunta es qué le ocurre al tinglar cuando cambia la playa: una visualización que tiene a la tortuga como sujeto.</p>
+</section>
+
+<div class="tooltip" id="tip"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script>
+const ESTADOS = [
+  { k: "Hatched",   label: "Eclosionó",    color: "#1baf7a" },
+  { k: "Unhatched", label: "No eclosionó", color: "#eb6834" },
+  { k: "Flooded",   label: "Inundado",     color: "#2a78d6" },
+  { k: "Unknown",   label: "Sin registro", color: "#9a988f" },
+];
+const EST = Object.fromEntries(ESTADOS.map(e => [e.k, e]));
+const BAR = "#0f766e";
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const parse = d3.timeParse("%Y-%m-%d");
+const fmtDia = d => `${d.getDate()} ${MESES[d.getMonth()]}`;
+const fmtFecha = s => { if (!s) return "—"; const d = parse(s); return `${fmtDia(d)} ${d.getFullYear()}`; };
+const nf = new Intl.NumberFormat("es-PR");
+
+const f = { estado: new Set(), area: new Set(), tipo: new Set(), semana: new Set() };
+const DIMS = Object.keys(f);
+const pass = (d, except) => DIMS.every(k => k === except || !f[k].size || f[k].has(d[k]));
+
+/* ---------- tooltip (siempre con textContent: los datos no son de confianza) ---------- */
+const tipEl = document.getElementById("tip");
+function tip(ev, strong, rest) {
+  tipEl.replaceChildren();
+  const s = document.createElement("strong"); s.textContent = strong; tipEl.append(s);
+  if (rest) tipEl.append(document.createElement("br"), rest);
+  const x = Math.min(ev.clientX + 14, innerWidth - 270);
+  tipEl.style.left = x + "px"; tipEl.style.top = (ev.clientY + 14) + "px"; tipEl.style.opacity = 1;
+}
+const hideTip = () => tipEl.style.opacity = 0;
+
+/* ---------- formas de barra: extremo de datos redondeado 4px, base recta ---------- */
+function hPath(x0, y, w, h) {
+  const r = Math.min(4, w / 2);
+  return `M${x0},${y}H${x0 + w - r}Q${x0 + w},${y} ${x0 + w},${y + r}V${y + h - r}Q${x0 + w},${y + h} ${x0 + w - r},${y + h}H${x0}Z`;
+}
+function vPath(x, y0, w, h) {
+  const r = Math.min(4, h / 2, w / 2);
+  return `M${x},${y0}V${y0 - h + r}Q${x},${y0 - h} ${x + r},${y0 - h}H${x + w - r}Q${x + w},${y0 - h} ${x + w},${y0 - h + r}V${y0}Z`;
+}
+const dimmed = (dim, k) => f[dim].size && !f[dim].has(k) ? .28 : 1;
+
+/* Barras horizontales con clic para filtrar (una fila por categoría) */
+function hbar(sel, dim, cats, unit) {
+  const W = 328, rowH = 26, labelW = 96, valW = 44, barH = 14;
+  const svg = d3.select(sel).append("svg").attr("viewBox", `0 0 ${W} ${cats.length * rowH}`)
+    .attr("role", "group").attr("aria-label", sel);
+  const x = d3.scaleLinear().range([0, W - labelW - valW]);
+  const g = svg.selectAll("g").data(cats).join("g").attr("class", "row")
+    .attr("transform", (d, i) => `translate(0,${i * rowH})`)
+    .attr("tabindex", 0).attr("role", "button")
+    .on("click", (e, d) => toggle(dim, d.k))
+    .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(dim, d.k); } })
+    .on("pointermove", (e, d) => tip(e, `${nf.format(g.counts.get(d.k) || 0)} ${unit}`, d.label))
+    .on("pointerleave", hideTip);
+  g.append("rect").attr("class", "hit").attr("width", W).attr("height", rowH).attr("rx", 4).attr("fill", "transparent");
+  g.append("text").attr("class", "lbl").attr("x", 0).attr("y", rowH / 2).attr("dy", ".35em").text(d => d.label);
+  g.append("line").attr("class", "base").attr("x1", labelW).attr("x2", labelW).attr("y1", 4).attr("y2", rowH - 4);
+  g.append("path").attr("class", "bar").attr("fill", d => d.color || BAR).attr("d", hPath(labelW, (rowH - barH) / 2, 0, barH));
+  g.append("text").attr("class", "val").attr("y", rowH / 2).attr("dy", ".35em");
+  return {
+    dim, key: d => d[dim],
+    update(counts) {
+      g.counts = counts;
+      x.domain([0, d3.max(cats, c => counts.get(c.k) || 0) || 1]);
+      g.select(".bar").transition().duration(250)
+        .attr("d", d => hPath(labelW, (rowH - barH) / 2, x(counts.get(d.k) || 0), barH))
+        .attr("opacity", d => dimmed(dim, d.k));
+      g.select(".val").transition().duration(250)
+        .attr("x", d => labelW + x(counts.get(d.k) || 0) + 6).text(d => nf.format(counts.get(d.k) || 0));
+      g.attr("aria-pressed", d => f[dim].has(d.k));
+    }
+  };
+}
+
+/* Columnas por semana (lunes de cada semana) */
+function weekChart(sel, weeks) {
+  const W = 328, H = 120, m = { t: 14, r: 4, b: 20, l: 24 };
+  const svg = d3.select(sel).append("svg").attr("viewBox", `0 0 ${W} ${H}`);
+  const x = d3.scaleBand().domain(weeks.map(w => w.k)).range([m.l, W - m.r]).paddingInner(0.15);
+  const y = d3.scaleLinear().range([H - m.b, m.t]);
+  const grid = svg.append("g");
+  svg.append("line").attr("class", "base").attr("x1", m.l).attr("x2", W - m.r).attr("y1", H - m.b).attr("y2", H - m.b);
+  // etiquetas de mes en la primera semana de cada mes
+  weeks.forEach((w, i) => {
+    if (i === 0 || w.d.getMonth() !== weeks[i - 1].d.getMonth())
+      svg.append("text").attr("class", "tick").attr("x", x(w.k)).attr("y", H - 5).text(MESES[w.d.getMonth()]);
+  });
+  const bw = Math.min(24, x.bandwidth());
+  const g = svg.selectAll("g.col").data(weeks).join("g").attr("class", "col")
+    .attr("tabindex", 0).attr("role", "button")
+    .on("click", (e, d) => toggle("semana", d.k))
+    .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle("semana", d.k); } })
+    .on("pointermove", (e, d) => tip(e, `${nf.format(g.counts.get(d.k) || 0)} reportes`, `Semana del ${fmtDia(d.d)}`))
+    .on("pointerleave", hideTip);
+  g.append("rect").attr("class", "hit").attr("x", d => x(d.k) - 1).attr("width", x.step()).attr("y", m.t - 10)
+    .attr("height", H - m.b - m.t + 10).attr("fill", "transparent");
+  g.append("path").attr("class", "bar").attr("fill", BAR).attr("d", d => vPath(x(d.k), H - m.b, bw, 0));
+  return {
+    dim: "semana", key: d => d.semana,
+    update(counts) {
+      g.counts = counts;
+      y.domain([0, d3.max(weeks, w => counts.get(w.k) || 0) || 1]).nice(4);
+      const ticks = y.ticks(3).filter(t => t > 0);
+      grid.selectAll("g").data(ticks, t => t).join(en => {
+        const t = en.append("g");
+        t.append("line").attr("class", "gridl").attr("x1", m.l).attr("x2", W - m.r);
+        t.append("text").attr("class", "tick").attr("x", m.l - 5).attr("text-anchor", "end").attr("dy", ".35em").text(t => t);
+        return t;
+      }).attr("transform", t => `translate(0,${y(t)})`);
+      g.select(".bar").transition().duration(250)
+        .attr("d", d => vPath(x(d.k), H - m.b, bw, (H - m.b) - y(counts.get(d.k) || 0)))
+        .attr("opacity", d => dimmed("semana", d.k));
+      g.attr("aria-pressed", d => f.semana.has(d.k));
+    }
+  };
+}
+
+/* ---------- mapa ---------- */
+const map = L.map("map", { zoomControl: false, zoomSnap: 0.25 });
+L.control.zoom({ position: "bottomleft" }).addTo(map);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 19, maxNativeZoom: 18,
+  attribution: "Imágenes © Esri, Maxar, Earthstar Geographics · Datos: Chelonia (2024)"
+}).addTo(map);
+L.control.scale({ position: "bottomleft", imperial: false }).addTo(map);
+const layer = L.layerGroup().addTo(map);
+
+function popupFor(d) {
+  const el = document.createElement("div"); el.className = "pop";
+  const h = document.createElement("h4"); h.textContent = (d.tipo === "Posible" ? "Posible nido " : "Nido ") + d.nido; el.append(h);
+  const st = document.createElement("div"); st.className = "st";
+  const dot = document.createElement("span"); dot.className = "dot"; dot.style.background = EST[d.estado].color;
+  st.append(dot, `${EST[d.estado].label} · Área ${d.area}`); el.append(st);
+  const dl = document.createElement("dl");
+  const rows = [
+    ["Marcado", fmtFecha(d.fecha)],
+    ["Eclosión", fmtFecha(d.eclosion)],
+    ["Éxito de eclosión", d.exito != null ? `${d.exito.toFixed(1)} %` : "—"],
+    ["Neonatos vivos", d.vivas ?? "—"],
+    ["Cascarones", d.cascarones ?? "—"],
+    ["Ancho de huella", d.huella ? `${d.huella} cm` : "—"],
+  ];
+  for (const [k, v] of rows) {
+    const dt = document.createElement("dt"); dt.textContent = k;
+    const dd = document.createElement("dd"); dd.textContent = v; dl.append(dt, dd);
+  }
+  el.append(dl);
+  if (d.obs && !/^(n\/?a|ninguna)$/i.test(d.obs)) {
+    const p = document.createElement("p"); p.className = "obs"; p.textContent = `«${d.obs}»`; el.append(p);
+  }
+  return el;
+}
+
+// que el popup no quede bajo los paneles flotantes
+const POP_PAD = matchMedia("(max-width: 760px)").matches
+  ? { autoPanPaddingTopLeft: [10, 190], autoPanPaddingBottomRight: [10, 90] }
+  : { autoPanPaddingTopLeft: [376, 20], autoPanPaddingBottomRight: [396, 20] };
+function markerFor(d) {
+  const c = EST[d.estado].color, posible = d.tipo === "Posible";
+  const mk = L.circleMarker([d.lat, d.lon], posible
+    ? { radius: 5, color: "#fff", weight: 2, dashArray: "2 3", fillColor: c, fillOpacity: .25 }
+    : { radius: 5, color: "#fff", weight: 1.5, fillColor: c, fillOpacity: 1 });
+  const t = document.createElement("span");
+  t.textContent = `${posible ? "Posible " : "Nido "}${d.nido} · ${EST[d.estado].label}`;
+  mk.bindTooltip(t, { className: "nest-tip", direction: "top", offset: [0, -6] });
+  mk.bindPopup(() => popupFor(d), { maxWidth: 280, ...POP_PAD });
+  mk.on("mouseover", () => mk.setStyle({ radius: 8 })).on("mouseout", () => mk.setStyle({ radius: 5 }));
+  return mk;
+}
+
+/* ---------- estado y filtros ---------- */
+let DATA, charts, TOTAL_NIDOS;
+function toggle(dim, k) { f[dim].has(k) ? f[dim].delete(k) : f[dim].add(k); update(); }
+function clearAll() { DIMS.forEach(k => f[k].clear()); update(); }
+
+const LABEL = {
+  estado: k => EST[k].label, area: k => `Área ${k}`, tipo: k => k === "Nido" ? "Nidos" : "Posibles",
+  semana: k => `Semana del ${fmtDia(parse(k))}`
+};
+
+function kpi(v, l, n) {
+  const d = document.createElement("div"); d.className = "kpi";
+  const a = document.createElement("div"); a.className = "v"; a.textContent = v;
+  const b = document.createElement("div"); b.className = "l"; b.textContent = l;
+  d.append(a, b);
+  if (n) { const c = document.createElement("div"); c.className = "n"; c.textContent = n; d.append(c); }
+  return d;
+}
+
+function update() {
+  for (const c of charts) c.update(d3.rollup(DATA.filter(d => pass(d, c.dim)), v => v.length, c.key));
+  const cur = DATA.filter(d => pass(d, null));
+  layer.clearLayers();
+  cur.forEach(d => layer.addLayer(d.mk));
+
+  const nidos = cur.filter(d => d.tipo === "Nido");
+  const posibles = cur.length - nidos.length;
+  const exitos = cur.filter(d => d.exito != null);
+  const filtered = DIMS.some(k => f[k].size);
+  document.getElementById("kpis").replaceChildren(
+    kpi(nf.format(nidos.length), "Nidos marcados",
+        filtered ? `de ${TOTAL_NIDOS}` : (posibles ? `+${posibles} reportes posibles` : "")),
+    kpi(nf.format(cur.filter(d => d.estado === "Hatched").length), "Eclosiones"),
+    kpi(exitos.length ? `${d3.mean(exitos, d => d.exito).toFixed(1)} %` : "—", "Éxito de eclosión promedio",
+        `${exitos.length} nidos con inventario`),
+    kpi(nf.format(d3.sum(cur, d => d.vivas || 0)), "Neonatos liberados")
+  );
+
+  const box = document.getElementById("filters");
+  box.replaceChildren();
+  for (const k of DIMS) for (const v of f[k]) {
+    const b = document.createElement("button"); b.className = "chip f";
+    b.textContent = LABEL[k](v); b.title = "Quitar filtro";
+    b.onclick = () => toggle(k, v); box.append(b);
+  }
+  if (!filtered) {
+    const s = document.createElement("span"); s.className = "hint";
+    s.textContent = "Haz clic en las barras para filtrar el mapa y los gráficos.";
+    box.append(s);
+  }
+  document.getElementById("clear").disabled = !filtered;
+}
+
+/* ---------- carga ---------- */
+d3.json("data/nidos_2024.geojson").then(gj => {
+  DATA = gj.features.map(ft => {
+    const p = ft.properties;
+    return { ...p, lon: ft.geometry.coordinates[0], lat: ft.geometry.coordinates[1],
+             semana: d3.timeFormat("%Y-%m-%d")(d3.timeMonday.floor(parse(p.fecha))) };
+  });
+  DATA.forEach(d => d.mk = markerFor(d));
+  TOTAL_NIDOS = DATA.filter(d => d.tipo === "Nido").length;
+  document.getElementById("obtenido").textContent = fmtFecha(gj.obtenido);
+  document.getElementById("nreg").textContent = DATA.length;
+
+  const [w0, w1] = d3.extent(DATA, d => parse(d.semana));
+  const weeks = d3.timeMonday.range(w0, d3.timeDay.offset(w1, 1)).map(d => ({ k: d3.timeFormat("%Y-%m-%d")(d), d }));
+  charts = [
+    hbar("#c-estado", "estado", ESTADOS, "reportes"),
+    hbar("#c-area", "area", ["A", "B", "C"].map(k => ({ k, label: `Área ${k}` })), "reportes"),
+    weekChart("#c-semana", weeks),
+    hbar("#c-tipo", "tipo", [{ k: "Nido", label: "Nido" }, { k: "Posible", label: "Posible" }], "reportes"),
+  ];
+
+  // etiquetas de área en el centro (mediana) de sus nidos
+  for (const a of ["A", "B", "C"]) {
+    const pts = DATA.filter(d => d.area === a && d.lon < -66.21);
+    L.marker([d3.median(pts, d => d.lat) + 0.0016, d3.median(pts, d => d.lon)], {
+      interactive: false, icon: L.divIcon({ className: "area-label", html: `Área ${a}`, iconSize: null })
+    }).addTo(map);
+  }
+
+  // encuadre en el núcleo de la playa (los nidos reubicados de Punta Salinas quedan al este)
+  const core = DATA.filter(d => d.lon < -66.21);
+  const mobile = matchMedia("(max-width: 760px)").matches;
+  map.fitBounds(L.latLngBounds(core.map(d => [d.lat, d.lon])), mobile
+    ? { paddingTopLeft: [10, 170], paddingBottomRight: [10, 80] }
+    : { paddingTopLeft: [24, 500], paddingBottomRight: [400, 70] });  // la playa corre bajo el panel izquierdo
+  if (mobile) setCollapsed(true);
+  update();
+}).catch(err => {
+  document.getElementById("kpis").textContent = "No se pudieron cargar los datos (" + err.message + ").";
+});
+
+/* ---------- UI ---------- */
+document.getElementById("clear").onclick = clearAll;
+const chartsEl = document.getElementById("charts"), head = document.getElementById("charts-head");
+function setCollapsed(c) {
+  chartsEl.classList.toggle("collapsed", c);
+  head.setAttribute("aria-expanded", !c);
+  document.getElementById("charts-toggle").textContent = c ? "Mostrar ▾" : "Ocultar ▴";
+}
+head.onclick = () => setCollapsed(!chartsEl.classList.contains("collapsed"));
+head.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); head.onclick(); } };
+const info = document.getElementById("info"), scrim = document.getElementById("scrim");
+const showInfo = o => { info.classList.toggle("open", o); scrim.classList.toggle("open", o); };
+document.getElementById("open-info").onclick = () => showInfo(true);
+document.getElementById("close-info").onclick = scrim.onclick = () => showInfo(false);
+addEventListener("keydown", e => { if (e.key === "Escape") showInfo(false); });
+</script>
+</body>
+</html>

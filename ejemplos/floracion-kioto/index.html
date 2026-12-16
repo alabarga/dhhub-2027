@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doce siglos de cerezos en flor · Kioto · DH Hub</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .viz-root { --cherry: #c9577f; --line-ink: #1d2433; }
+  .dot { fill: var(--cherry); fill-opacity: .55; }
+  .dot.hi { fill-opacity: 1; stroke: #fff; stroke-width: 2; }
+  .avg { fill: none; stroke: var(--line-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .era { fill: #c2410c; fill-opacity: .06; }
+  .era-label { font: 600 11px var(--sans); letter-spacing: .06em; text-transform: uppercase; fill: #9a3412; }
+  .annotation { font: 12px var(--sans); fill: var(--ink); }
+  .annotation .strong { font-weight: 600; }
+  .ann-line { stroke: var(--muted); stroke-width: 1; fill: none; }
+  .focus-ring { fill: none; stroke: var(--line-ink); stroke-width: 1.5; }
+  .ctx .dot { fill-opacity: .35; }
+  .ctx-frame { fill: none; stroke: var(--line); }
+  .brush .selection { fill: var(--accent); fill-opacity: .10; stroke: var(--accent); }
+  .legend { display: flex; gap: 18px; font-size: 13px; color: var(--muted); margin-left: auto; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .key-dot { width: 8px; height: 8px; border-radius: 50%; background: #c9577f; opacity: .8; }
+  .key-line { width: 18px; height: 2px; background: #1d2433; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0 0; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+  .stat .label { font-size: 13px; color: var(--muted); }
+  .stat .value { font: 600 26px/1.2 var(--sans); }
+  .stat .sub { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <a class="back" href="../">← Ejemplos</a>
+  <p class="kicker">Fenología · Archivo cultural como archivo climático</p>
+  <h1>Doce siglos de cerezos en flor en Kioto</h1>
+  <p class="lede">Desde el año 812, diarios de la corte imperial, crónicas de templos y poemas registraron el día en que los cerezos de Kioto alcanzaban su plena floración para celebrar el <em>hanami</em>. Nadie escribía pensando en el clima, pero esos versos y anotaciones forman hoy uno de los registros fenológicos más largos del mundo. Es un archivo climático invisible: la memoria cultural de una fiesta guarda la huella de la temperatura de cada primavera.</p>
+</header>
+
+<main>
+  <figure class="viz viz-root">
+    <div class="controls" role="group" aria-label="Periodo visible">
+      <label>Periodo:</label>
+      <button class="chip active" data-range="812,2026">1.200 años</button>
+      <button class="chip" data-range="1826,2026">Últimos 200 años</button>
+      <button class="chip" data-range="1926,2026">Último siglo</button>
+      <div class="legend" aria-hidden="true">
+        <span><i class="key-dot"></i>Plena floración (un año)</span>
+        <span><i class="key-line"></i>Promedio de los 30 años anteriores</span>
+      </div>
+    </div>
+    <div id="chart"></div>
+    <figcaption>Día de plena floración del cerezo de montaña (<em>Prunus jamasakura</em>) en Kioto, expresado como fecha del calendario gregoriano. Arrastre sobre la franja inferior para enfocar un periodo; pase el cursor sobre los puntos para ver cada año.</figcaption>
+  </figure>
+
+  <div class="stats" id="stats"></div>
+</main>
+
+<section class="notes">
+  <h2>Datos</h2>
+  <p><strong>Fuente:</strong> Aono y Kazui (2008), Aono y Saito (2010) y Katata (2026), procesado por <a href="https://ourworldindata.org/grapher/date-of-the-peak-cherry-tree-blossom-in-kyoto">Our World in Data</a> (licencia CC BY 4.0). Descargado el 16 de diciembre de 2026 con <code>obtener_datos.py</code>; copia local en <code>data/kioto.csv</code> (838 años con fecha observada, 812–2026).</p>
+  <p>El promedio móvil lo calcula OWID con los 30 años anteriores e incluye el año en curso. Solo se calcula si hay al menos diez años con datos en la ventana, por eso tiene huecos en la Edad Media. Las fechas de los registros antiguos, escritas en el calendario lunisolar japonés, fueron convertidas al calendario gregoriano por los autores. La serie mezcla fuentes de distinta naturaleza: diarios, crónicas y poesía hasta el siglo XIX, y observación meteorológica moderna después.</p>
+  <h2>Idea para el Instituto</h2>
+  <div class="callout">
+    <p><strong>¿Cuál es nuestro «cerezo de Kioto»?</strong> En Puerto Rico también hay registros culturales que fechan fenómenos naturales: la floración del flamboyán en los periódicos, el inicio de la zafra o de la cosecha de café, la llegada de las aves migratorias y los coquíes en la poesía y la música, las fiestas patronales asociadas a una cosecha. Proponemos que cada grupo comunitario identifique una de esas series en sus propios archivos (cartas, diarios, actas, fotografías fechadas, memoria oral) y la visualice junto a datos climáticos. El archivo sigue siendo de la comunidad. El Hub aporta herramientas y acompañamiento.</p>
+  </div>
+</section>
+
+<footer class="page-foot">DH Hub · Instituto de Verano 2027 · Archivo climático invisible</footer>
+
+<div class="tooltip" id="tip" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script>
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+// Día del año -> "1 abr". Año no bisiesto de referencia para el eje; año real para cada punto.
+const fecha = (doy, year = 2001) => {
+  const d = new Date(Date.UTC(2001, 0, 1)); d.setUTCFullYear(year); d.setUTCDate(Math.round(doy));
+  return `${d.getUTCDate()} ${MESES[d.getUTCMonth()]}`;
+};
+const fmtNum = d3.format(",");
+
+d3.csv("data/kioto.csv", d => ({
+  year: +d.anio,
+  doy: d.dia_del_anio === "" ? null : +d.dia_del_anio,
+  avg: d.promedio_30 === "" ? null : +d.promedio_30
+})).then(rows => {
+  const obs = rows.filter(d => d.doy != null);
+  const avg = rows.filter(d => d.year >= obs[0].year);
+  const byYear = new Map(rows.map(d => [d.year, d]));
+
+  // Tarjetas de cifras
+  const earliest = d3.least(obs, d => d.doy, d => -d.year);
+  const medieval = d3.mean(rows.filter(d => d.year >= 1000 && d.year < 1850 && d.avg), d => d.avg);
+  const recent = rows.at(-1);
+  d3.select("#stats").html("").selectAll("div").data([
+    { label: "Años con registro", value: fmtNum(obs.length), sub: `de ${obs[0].year} a ${recent.year}` },
+    { label: "Floración más temprana", value: fecha(earliest.doy, earliest.year), sub: `${earliest.year}, en 1.200 años de registros` },
+    { label: "Promedio 1000–1850", value: fecha(medieval), sub: "promedio de 30 años, época preindustrial" },
+    { label: `Promedio actual (${recent.year})`, value: fecha(recent.avg), sub: `${Math.round(medieval - recent.avg)} días antes que en la época preindustrial` }
+  ]).join("div").attr("class", "stat").each(function (d) {
+    const el = d3.select(this);
+    el.append("div").attr("class", "label").text(d.label);
+    el.append("div").attr("class", "value").text(d.value);
+    el.append("div").attr("class", "sub").text(d.sub);
+  });
+
+  const tip = d3.select("#tip");
+  const root = d3.select("#chart");
+  let domain = [812, 2026];
+  const hash = location.hash.match(/^#(\d+)-(\d+)$/); // p. ej. #1826-2026
+  if (hash) domain = [+hash[1], +hash[2]];
+
+  const yTicks = [[3, 25], [4, 1], [4, 10], [4, 20], [5, 1]].map(([m, d]) => d3.timeDay.count(new Date(2001, 0, 0), new Date(2001, m - 1, d)));
+
+  function render() {
+    const W = root.node().clientWidth;
+    const narrow = W < 640;
+    const m = { top: 28, right: 18, bottom: 28, left: 52 };
+    const H = narrow ? 340 : 430, CH = 56, gap = 46;
+    const iw = W - m.left - m.right, ih = H - m.top - m.bottom;
+    root.selectAll("*").remove();
+
+    const svg = root.append("svg")
+      .attr("viewBox", `0 0 ${W} ${H + gap + CH + 22}`)
+      .attr("role", "img")
+      .attr("aria-label", "Gráfico de dispersión del día de plena floración del cerezo en Kioto entre 812 y 2026, con promedio móvil de 30 años. La floración se mantuvo en torno al 10–15 de abril durante más de mil años y se adelantó a finales de marzo desde mediados del siglo XIX.");
+    svg.append("title").text("Plena floración del cerezo en Kioto, 812–2026");
+
+    const pad = (domain[1] - domain[0]) * 0.015;
+    const x = d3.scaleLinear().domain([domain[0] - pad, domain[1] + pad]).range([0, iw]);
+    const y = d3.scaleLinear().domain([81, 126]).range([ih, 0]); // floración temprana abajo
+
+    const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
+    const clipId = "clip-k";
+    svg.append("defs").append("clipPath").attr("id", clipId).append("rect").attr("width", iw).attr("height", ih + 6).attr("y", -6);
+
+    // Banda: era industrial
+    const plot = g.append("g").attr("clip-path", `url(#${clipId})`);
+    const x0 = Math.max(x(1850), 0);
+    if (x(1850) < iw) {
+      plot.append("rect").attr("class", "era").attr("x", x0).attr("width", iw - x0).attr("height", ih);
+      g.append("text").attr("class", "era-label").attr("x", Math.min(x0 + 8, iw - 8)).attr("y", -10)
+        .attr("text-anchor", x0 + 8 > iw - 150 ? "end" : "start")
+        .text(narrow ? "Era industrial" : "Era industrial · desde 1850");
+    }
+
+    // Rejilla y ejes
+    g.append("g").attr("class", "grid").call(d3.axisLeft(y).tickValues(yTicks).tickSize(-iw).tickFormat(""))
+      .call(s => s.select(".domain").remove()).selectAll("line").attr("stroke-dasharray", null);
+    g.append("g").attr("class", "axis").call(d3.axisLeft(y).tickValues(yTicks).tickFormat(d => fecha(d)).tickSize(0).tickPadding(8))
+      .call(s => s.select(".domain").remove());
+    g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`)
+      .call(d3.axisBottom(x).ticks(narrow ? 5 : 10).tickFormat(d3.format("d")));
+
+    const visible = obs.filter(d => d.year >= domain[0] && d.year <= domain[1]);
+    const span = domain[1] - domain[0];
+    const r = span > 600 ? 2.6 : span > 150 ? 3.4 : 4.2;
+
+    plot.append("g").selectAll("circle").data(visible).join("circle")
+      .attr("class", "dot").attr("cx", d => x(d.year)).attr("cy", d => y(d.doy)).attr("r", r);
+    plot.append("path").datum(avg).attr("class", "avg")
+      .attr("d", d3.line().defined(d => d.avg != null).x(d => x(d.year)).y(d => y(d.avg)).curve(d3.curveMonotoneX));
+
+    // Anotaciones (solo si caen en el periodo visible)
+    const notes = [
+      { year: 812, doy: 92, dx: 18, dy: 92, lines: ["812 · primer registro", "El emperador Saga celebra", "el hanami en el Shinsen-en"] },
+      { year: 1000, doy: 124, dx: 0, dy: 0, text: true, lines: ["Diarios de la corte, crónicas", "de templos y poesía waka"] },
+      { year: 2023, doy: 84, dx: -14, dy: 6, anchor: "end", lines: ["2023 · 25 de marzo", "la floración más temprana", "en 1.200 años"] }
+    ];
+    const ann = g.append("g");
+    notes.filter(n => n.year >= domain[0] && n.year <= domain[1]).forEach(n => {
+      const px = x(n.year), py = y(n.doy);
+      if (narrow && n.text) return;
+      const tx = px + n.dx, ty = n.text ? py : py + n.dy;
+      if (!n.text) {
+        ann.append("circle").attr("class", "focus-ring").attr("cx", px).attr("cy", py).attr("r", r + 4);
+        ann.append("path").attr("class", "ann-line").attr("d", `M${px + Math.sign(n.dx) * (r + 4)},${py} L${tx},${py}`);
+      }
+      const t = ann.append("text").attr("class", "annotation").attr("text-anchor", n.anchor || "start")
+        .attr("x", tx + (n.text ? 0 : Math.sign(n.dx) * 4)).attr("y", n.text ? ty : py - (n.lines.length - 1) * 7.5 + 4);
+      n.lines.forEach((l, i) => t.append("tspan").attr("x", t.attr("x")).attr("dy", i ? 15 : 0).attr("class", i ? null : "strong").text(l));
+    });
+
+    // Capa de interacción: punto más cercano (Delaunay)
+    const delaunay = d3.Delaunay.from(visible, d => x(d.year), d => y(d.doy));
+    const hi = plot.append("circle").attr("class", "dot hi").attr("r", r + 2).style("display", "none");
+    const cross = plot.append("line").attr("stroke", "var(--line-ink)").attr("stroke-opacity", .25).attr("y1", 0).attr("y2", ih).style("display", "none");
+    g.append("rect").attr("width", iw).attr("height", ih).attr("fill", "transparent")
+      .on("pointermove", ev => {
+        const [px, py] = d3.pointer(ev);
+        const d = visible[delaunay.find(px, py)];
+        if (!d || Math.hypot(x(d.year) - px, y(d.doy) - py) > 40) return hide();
+        hi.style("display", null).attr("cx", x(d.year)).attr("cy", y(d.doy));
+        cross.style("display", null).attr("x1", x(d.year)).attr("x2", x(d.year));
+        const a = byYear.get(d.year).avg;
+        tip.html(`<strong>${fecha(d.doy, d.year)} de ${d.year}</strong><br>Día ${d.doy} del año` +
+          (a ? `<br><span style="opacity:.75">Promedio de 30 años: ${fecha(a)}</span>` : ""))
+          .style("opacity", 1).style("left", (ev.clientX + 14) + "px").style("top", (ev.clientY - 12) + "px");
+      })
+      .on("pointerleave", hide);
+    function hide() { hi.style("display", "none"); cross.style("display", "none"); tip.style("opacity", 0); }
+
+    // Contexto + brush
+    const cy0 = H + gap - m.bottom + 8;
+    const cx = d3.scaleLinear().domain([812, 2026]).range([0, iw]);
+    const cyS = d3.scaleLinear().domain([81, 126]).range([CH, 0]);
+    const ctx = svg.append("g").attr("class", "ctx").attr("transform", `translate(${m.left},${cy0})`);
+    ctx.append("text").attr("class", "annotation").attr("y", -8).attr("fill", "var(--muted)").style("fill", "var(--muted)").text("Arrastre para enfocar un periodo");
+    ctx.append("rect").attr("class", "ctx-frame").attr("width", iw).attr("height", CH);
+    ctx.append("g").selectAll("circle").data(obs).join("circle").attr("class", "dot")
+      .attr("cx", d => cx(d.year)).attr("cy", d => cyS(d.doy)).attr("r", 1.4);
+    ctx.append("path").datum(avg).attr("class", "avg").attr("stroke-width", 1.2)
+      .attr("d", d3.line().defined(d => d.avg != null).x(d => cx(d.year)).y(d => cyS(d.avg)));
+    ctx.append("g").attr("class", "axis").attr("transform", `translate(0,${CH})`)
+      .call(d3.axisBottom(cx).ticks(narrow ? 4 : 8).tickFormat(d3.format("d")).tickSizeOuter(0));
+    const brush = d3.brushX().extent([[0, 0], [iw, CH]]).on("end", ev => {
+      if (!ev.sourceEvent) return;
+      setDomain(ev.selection ? ev.selection.map(cx.invert).map(Math.round) : [812, 2026]);
+    });
+    const bg = ctx.append("g").attr("class", "brush").call(brush);
+    if (domain[0] !== 812 || domain[1] !== 2026) bg.call(brush.move, domain.map(cx));
+  }
+
+  function setDomain(dm) {
+    if (dm[1] - dm[0] < 20) dm = [dm[0] - 10, dm[0] + 10];
+    domain = dm;
+    d3.selectAll(".chip[data-range]").classed("active", function () { return this.dataset.range === dm.join(","); });
+    render();
+  }
+  d3.selectAll(".chip[data-range]").on("click", function () { setDomain(this.dataset.range.split(",").map(Number)); });
+
+  setDomain(domain);
+  let lastW = root.node().clientWidth;
+  new ResizeObserver(() => { const w = root.node().clientWidth; if (w !== lastW) { lastW = w; render(); } }).observe(root.node());
+});
+</script>
+</body>
+</html>

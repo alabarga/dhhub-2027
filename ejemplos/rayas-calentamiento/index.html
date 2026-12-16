@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayas de calentamiento de Puerto Rico · DH Hub</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  /* Rayas a sangre completa: la figura rompe el ancho de 1100px */
+  .viz.bleed { width: 100vw; margin-left: calc(50% - 50vw); border: 0; border-radius: 0; padding: 0;
+    box-shadow: none; background: transparent; }
+  .viz.bleed figcaption { max-width: 1100px; margin: 10px auto 0; padding: 0 24px; }
+  #chart svg { outline: none; }
+  #chart svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .controls .sep { width: 1px; height: 22px; background: var(--line); margin: 0 6px; }
+  .resumen { font-size: 17px; margin: 4px 0 14px; min-height: 1.6em; }
+  .resumen strong { font-weight: 700; }
+  .grid line { stroke-dasharray: none; stroke: #eeece6; }
+  .key { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted);
+    max-width: 1100px; margin: 12px auto 0; padding: 0 24px; flex-wrap: wrap; }
+  .key svg { width: 260px; height: 30px; overflow: visible; margin: 0 16px; }
+  details { margin-top: 16px; font-size: 13px; }
+  details table { border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  details td, details th { padding: 2px 14px 2px 0; text-align: right; border-bottom: 1px solid var(--line); }
+  .tabla-cols { columns: 4 150px; }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <a class="back" href="../">← Ejemplos</a>
+  <p class="kicker">Ejemplo · Datos climáticos · Rayas de calentamiento</p>
+  <h1>Puerto Rico se calienta, una raya a la vez</h1>
+  <p class="lede">Cada raya es un año, de 1940 a 2025. El azul indica años más frescos que el promedio de 1961–1990 y el rojo,
+    años más cálidos. No hay números que leer: el color basta para ver cómo cambia el clima de la isla en
+    el tiempo de una vida.</p>
+</header>
+
+<main>
+  <div class="controls" role="group" aria-label="Lugar y forma del gráfico">
+    <span id="lugares" style="display:contents"></span>
+    <span class="sep" aria-hidden="true"></span>
+    <button class="chip active" data-modo="rayas" aria-pressed="true">Rayas</button>
+    <button class="chip" data-modo="barras" aria-pressed="false">Barras</button>
+  </div>
+  <p class="resumen" id="resumen" aria-live="polite"></p>
+
+  <figure class="viz bleed">
+    <div id="chart"></div>
+    <div class="key" aria-hidden="true"><span>más fresco</span><svg id="key"></svg><span>más cálido</span>
+      <span>· anomalía en °C respecto a 1961–1990</span></div>
+    <figcaption>Temperatura media anual del aire a 2 m (reanálisis ERA5). Pasa el cursor sobre una raya o usa las
+      flechas del teclado sobre el gráfico para ver el año y su anomalía.</figcaption>
+  </figure>
+
+  <details>
+    <summary>Ver los datos en tabla (lugar seleccionado)</summary>
+    <div class="tabla-cols"><table id="tabla"><thead><tr><th>Año</th><th>Media (°C)</th><th>Anomalía (°C)</th></tr></thead><tbody></tbody></table></div>
+  </details>
+</main>
+
+<section class="notes">
+  <h2>Lectura</h2>
+  <p>Las rayas siguen el diseño de Ed Hawkins (<a href="https://showyourstripes.info/">#ShowYourStripes</a>), pensado para que
+    el cambio se entienda de un vistazo. En los siete lugares la serie termina en rojo, y 2024 fue el año más
+    cálido en todos. En la última década, la temperatura media estuvo entre +0,6 °C (Mayagüez) y +0,9 °C (Loíza)
+    por encima de 1961–1990. Las diferencias entre lugares son pequeñas porque ERA5 ve la isla en cuadros de
+    unos 25 km. Así no aparecen la isla de calor de un barrio asfaltado ni la frescura de un cafetal, que
+    solo se pueden documentar a escala local.</p>
+
+  <h2>Datos</h2>
+  <ul>
+    <li><strong>Fuente:</strong> <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo Historical Weather API</a>,
+      modelo <code>era5</code> (variable <code>temperature_2m_mean</code>, días en hora de Puerto Rico), basado en el
+      reanálisis <a href="https://cds.climate.copernicus.eu/">ERA5</a> de ECMWF/Copernicus.</li>
+    <li><strong>Qué es ERA5:</strong> un <em>reanálisis</em>, no un termómetro. Un modelo meteorológico combina observaciones
+      históricas (estaciones, globos, satélites) en una cuadrícula de ~25 km (0,25°). Cada “lugar” es la celda que
+      contiene al municipio, y en la costa esa celda incluye mar. Por eso las cifras no coinciden con las de una
+      estación concreta y suelen ser más suaves. Cataño queda en la misma celda que San Juan.</li>
+    <li><strong>Cálculo:</strong> media anual de los valores diarios (solo años con ≥360 días) menos la media de 1961–1990 de
+      cada lugar. “Puerto Rico (promedio)” es la media de las siete celdas. La escala de color es la misma para
+      todos los lugares (16 tonos, ±2,6 desviaciones estándar del promedio insular, como en el original de Hawkins).</li>
+    <li><strong>Cuidado:</strong> no usamos el modelo por defecto de Open-Meteo (<code>best_match</code>). A partir de 2017 cambia
+      a otro modelo y crea un descenso artificial de hasta 1 °C en algunas celdas.</li>
+    <li><strong>Licencia:</strong> datos de Open-Meteo bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>;
+      ERA5 © Copernicus Climate Change Service. Paleta de Ed Hawkins (Universidad de Reading).</li>
+    <li><strong>Obtenido:</strong> <span id="obtenido"></span> con <code>obtener_datos.py</code> (solo Python estándar).
+      Archivo limpio: <a href="data/rayas.json"><code>data/rayas.json</code></a>.</li>
+  </ul>
+
+  <h2>Idea para el Instituto</h2>
+  <div class="callout">
+    <p><strong>Rayas con memoria.</strong> Cada participante elige su raya: el año en que nació, el del huracán San Felipe o
+      el de María, el verano en que se secó la quebrada. Junto a ella graba una historia corta sobre el calor de
+      ese año: cómo se dormía, qué se sembraba, cuándo florecían los mangós. Las rayas impresas en tela, cerámica o
+      un mural pueden recorrer la comunidad, y las voces quedan en el archivo del grupo. Los datos ponen la escala
+      y las personas, el significado.</p>
+  </div>
+</section>
+
+<footer class="page-foot">DH Hub · Instituto de Verano 2027 · Archivo climático invisible</footer>
+
+<div class="tooltip" id="tip" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script>
+const es = d3.formatLocale({ decimal: ",", thousands: ".", grouping: [3], currency: ["", ""] });
+const fa = es.format("+.2f"), f1 = es.format(".1f"), fsign1 = es.format("+.1f");
+// Paleta canónica de Ed Hawkins (ColorBrewer Blues/Reds, 8 + 8)
+const HAWKINS = ["#08306b", "#08519c", "#2171b5", "#4292c6", "#6baed6", "#9ecae1", "#c6dbef", "#deebf7",
+                 "#fee0d2", "#fcbba1", "#fc9272", "#fb6a4a", "#ef3b2c", "#cb181d", "#a50f15", "#67000d"];
+const tip = document.getElementById("tip");
+const state = { lugar: 0, modo: "rayas", idx: null };
+
+d3.json("data/rayas.json").then(D => {
+  const L = D.lugares;
+  d3.select("#obtenido").text(D.obtenido);
+  const isla = L[0].serie.map(d => d.anom);
+  const R = 2.6 * d3.deviation(isla);
+  const color = d3.scaleQuantize([-R, R], HAWKINS);
+  const yDom = [d3.min(L, l => d3.min(l.serie, d => d.anom)), d3.max(L, l => d3.max(l.serie, d => d.anom))];  // eje común en barras
+
+  // Chips de lugar
+  d3.select("#lugares").selectAll("button").data(L).join("button")
+    .attr("class", (d, i) => "chip" + (i === state.lugar ? " active" : ""))
+    .attr("aria-pressed", (d, i) => i === state.lugar)
+    .text(d => d.nombre)
+    .on("click", (ev, d) => { state.lugar = L.indexOf(d); update(); });
+  d3.selectAll("[data-modo]").on("click", function () { state.modo = this.dataset.modo; update(); });
+
+  // Clave de color
+  const key = d3.select("#key"), kx = d3.scaleLinear([-R, R], [0, 260]);
+  key.selectAll("rect").data(HAWKINS).join("rect")
+    .attr("x", (d, i) => i * 260 / 16).attr("width", 260 / 16 + 0.5).attr("height", 12).attr("fill", d => d);
+  key.append("g").attr("class", "axis").attr("transform", "translate(0,12)")
+    .call(d3.axisBottom(kx).tickValues([-R, -R / 2, 0, R / 2, R]).tickFormat(d => d === 0 ? "0" : fsign1(d)).tickSize(3))
+    .call(g => g.select(".domain").remove());
+
+  let svg, W, H, M, x, y, bars, hl;
+
+  function layout() {
+    W = document.getElementById("chart").clientWidth;
+    H = Math.round(Math.max(260, Math.min(460, W * 0.3)));
+    svg = d3.select("#chart").html("").append("svg").attr("viewBox", [0, 0, W, H])
+      .attr("tabindex", 0).attr("role", "img");
+    svg.append("g").attr("class", "grid");
+    svg.append("g").attr("class", "axis y");
+    svg.append("g").attr("class", "axis x");
+    bars = svg.append("g").attr("class", "bars");
+    hl = svg.append("rect").attr("fill", "none").attr("stroke", "#1d2433").attr("stroke-width", 1.5)
+      .attr("pointer-events", "none").style("display", "none");
+    svg.on("pointerleave", hide).on("blur", hide).on("focus", () => show(state.idx ?? L[state.lugar].serie.length - 1))
+      .on("keydown", ev => {
+        const step = { ArrowLeft: -1, ArrowRight: 1, Home: -1e3, End: 1e3 }[ev.key];
+        if (step) { ev.preventDefault(); show((state.idx ?? 0) + step); }
+      });
+    update(false);
+  }
+
+  function update(animate = true) {
+    const lugar = L[state.lugar], S = lugar.serie, barras = state.modo === "barras";
+    d3.selectAll("#lugares .chip").classed("active", (d, i) => i === state.lugar).attr("aria-pressed", (d, i) => i === state.lugar);
+    d3.selectAll("[data-modo]").classed("active", function () { return this.dataset.modo === state.modo; })
+      .attr("aria-pressed", function () { return this.dataset.modo === state.modo; });
+
+    // Resumen de la última década
+    const ult = S.slice(-10), dec = d3.mean(ult, d => d.anom), max = d3.greatest(S, d => d.anom);
+    const r = document.getElementById("resumen"); r.replaceChildren();
+    const b1 = document.createElement("strong"); b1.textContent = `${fsign1(dec)} °C`;
+    const b2 = document.createElement("strong"); b2.textContent = max.ano;
+    r.append(`${lugar.nombre.replace(" (promedio)", "")}: la década ${ult[0].ano}–${ult.at(-1).ano} fue `, b1,
+      " más cálida que 1961–1990. Año más cálido: ", b2, ` (${fa(max.anom)} °C).`);
+    svg.attr("aria-label", `Rayas de calentamiento de ${lugar.nombre}, ${S[0].ano}–${S.at(-1).ano}. ` +
+      `Última década ${fsign1(dec)} °C sobre 1961–1990. Flechas para recorrer los años.`);
+
+    M = barras ? { t: 16, r: 24, b: 28, l: 52 } : { t: 0, r: 0, b: 0, l: 0 };
+    if (barras && W > 1148) { M.l = (W - 1100) / 2 + 52; M.r = (W - 1100) / 2 + 24; }  // alinea con la columna
+    x = d3.scaleBand(S.map(d => d.ano), [M.l, W - M.r]).paddingInner(barras && W / S.length > 8 ? 0.18 : 0);
+    y = d3.scaleLinear(yDom, [H - M.b, M.t]).nice();
+    const t = svg.transition().duration(animate ? 700 : 0).ease(d3.easeCubicInOut);
+
+    svg.select(".grid").attr("transform", `translate(${M.l},0)`).transition(t).style("opacity", barras ? 1 : 0)
+      .call(d3.axisLeft(y).ticks(6).tickSize(-(W - M.l - M.r)).tickFormat("")).call(g => g.select(".domain").remove());
+    svg.select(".axis.y").attr("transform", `translate(${M.l},0)`).transition(t).style("opacity", barras ? 1 : 0)
+      .call(d3.axisLeft(y).ticks(6).tickFormat(d => (d === 0 ? "0" : fsign1(d)) + " °C")).call(g => g.select(".domain").remove());
+    svg.select(".axis.x").attr("transform", `translate(0,${H - M.b})`).transition(t).style("opacity", barras ? 1 : 0)
+      .call(d3.axisBottom(x).tickValues(S.map(d => d.ano).filter(a => a % (W < 700 ? 20 : 10) === 0)).tickSizeOuter(0));
+
+    bars.selectAll("rect").data(S, d => d.ano).join("rect")
+      .on("pointermove", (ev, d) => show(S.indexOf(d), ev))
+      .transition(t)
+      .attr("x", d => x(d.ano)).attr("width", x.bandwidth() + (barras ? 0 : 0.6))  // sin costuras en modo rayas
+      .attr("y", d => barras ? Math.min(y(0), y(d.anom)) : 0)
+      .attr("height", d => barras ? Math.max(1, Math.abs(y(d.anom) - y(0))) : H)
+      .attr("rx", barras ? Math.min(2, x.bandwidth() / 3) : 0)
+      .attr("fill", d => color(d.anom));
+
+    // Tabla
+    d3.select("#tabla tbody").selectAll("tr").data(S).join("tr")
+      .selectAll("td").data(d => [d.ano, f1(d.t), fa(d.anom)]).join("td").text(d => d);
+    if (state.idx != null && tip.style.opacity == 1) show(state.idx);
+  }
+
+  function show(i, ev) {
+    const S = L[state.lugar].serie;
+    state.idx = Math.max(0, Math.min(S.length - 1, i));
+    const d = S[state.idx], barras = state.modo === "barras";
+    const top = barras ? Math.min(y(0), y(d.anom)) : 0, h = barras ? Math.abs(y(d.anom) - y(0)) : H;
+    hl.style("display", null).attr("x", x(d.ano) - 1).attr("width", x.bandwidth() + 2).attr("y", top - 1).attr("height", h + 2);
+    tip.replaceChildren();
+    const head = document.createElement("strong"); head.textContent = d.ano;
+    const v = document.createElement("div"); const b = document.createElement("strong");
+    b.textContent = `${fa(d.anom)} °C`; v.append(b, " respecto a 1961–1990");
+    const m = document.createElement("div"); m.textContent = `Media del año: ${f1(d.t)} °C · ${L[state.lugar].nombre}`;
+    tip.append(head, v, m);
+    const r = svg.node().getBoundingClientRect(), sx = r.width / W;
+    const cx = ev?.clientX ?? r.left + (x(d.ano) + x.bandwidth() / 2) * sx, cy = ev?.clientY ?? r.top + r.height / 2;
+    tip.style.left = (cx + 280 > innerWidth ? cx - 270 : cx + 14) + "px";
+    tip.style.top = cy - 20 + "px";
+    tip.style.opacity = 1;
+  }
+  function hide() { hl.style("display", "none"); tip.style.opacity = 0; }
+
+  layout();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
+});
+</script>
+</body>
+</html>

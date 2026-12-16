@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotografías de ayer, paisajes de hoy · Archivo climático invisible</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  :root { --s-delano: #2a78d6; --s-rosskam: #eb6834; }
+  .explorer { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; }
+  #map { height: 520px; border-radius: 8px; background: #1d2433; }
+  .panel { display: flex; flex-direction: column; min-height: 520px; max-height: 520px; overflow: auto; }
+  .panel .empty { color: var(--muted); font-size: 15px; margin: auto 0; }
+  .panel .empty strong { color: var(--ink); }
+  .panel img.foto { width: 100%; border-radius: 6px; background: #111; display: block; cursor: zoom-in; }
+  .panel h3 { font: 700 19px/1.3 var(--serif); margin: 12px 0 4px; }
+  .panel .orig { font-size: 13px; color: var(--muted); font-style: italic; margin: 0 0 10px; }
+  .panel dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 13px; margin: 0 0 12px; }
+  .panel dt { color: var(--muted); }
+  .panel dd { margin: 0; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+  .btn {
+    font: 600 14px var(--sans); padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--accent); background: var(--accent); color: #fff; text-decoration: none;
+  }
+  .btn.sec { background: #fff; color: var(--accent); }
+  .btn:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent-3); outline-offset: 2px; }
+  .leyenda { display: flex; gap: 14px; align-items: center; font-size: 13px; color: var(--muted); margin-left: auto; }
+  .leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  #timeline { margin-top: 14px; }
+  #timeline .band { cursor: pointer; }
+  #timeline .band rect.bg { fill: transparent; }
+  #timeline .band:hover rect.bg { fill: #f1efe9; }
+  #timeline .band.on rect.bg { fill: #e6f1ef; }
+  #timeline .band.off .dot { opacity: .25; }
+  #timeline .dot { stroke: #fff; stroke-width: 2px; cursor: pointer; }
+  #timeline .dot.sel { stroke: var(--ink); }
+  #timeline .yr { font: 600 13px var(--sans); fill: var(--ink); text-anchor: middle; }
+  #timeline .yr.none { fill: #a4a9b4; font-weight: 400; }
+  #timeline .cnt { font: 12px var(--sans); fill: var(--muted); text-anchor: middle; }
+  .viz .leaflet-container svg { width: auto; height: auto; display: inline; } /* anula .viz svg de style.css */
+  .marker { border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+  .marker.sel { border-color: #1d2433; box-shadow: 0 0 0 3px #fff, 0 1px 6px rgba(0,0,0,.6); }
+
+  /* Vista Comparar */
+  .cmp { position: fixed; inset: 0; z-index: 2000; background: rgba(18, 22, 31, .82); display: none; padding: 24px; }
+  .cmp.open { display: flex; }
+  .cmp-box { background: var(--panel); border-radius: var(--radius); margin: auto; width: min(1280px, 100%);
+    height: min(780px, 100%); display: flex; flex-direction: column; padding: 16px; box-shadow: var(--shadow); }
+  .cmp-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .cmp-head h3 { font: 700 18px/1.3 var(--serif); margin: 0; flex: 1 1 300px; }
+  .cmp-body { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-height: 0; position: relative; }
+  .cmp-body figure { margin: 0; display: flex; flex-direction: column; min-height: 0; }
+  .cmp-body figcaption { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .cmp-photo { flex: 1; min-height: 0; background: #111 center/contain no-repeat; border-radius: 6px; }
+  #cmpmap { flex: 1; min-height: 0; border-radius: 6px; }
+  .cmp-body.over { grid-template-columns: 1fr; }
+  .cmp-body.over .fig-foto { position: absolute; inset: 22px 0 0 0; z-index: 600; pointer-events: none; }
+  .cmp-body.over .fig-foto figcaption { display: none; }
+  .cmp-body.over .cmp-photo { background-color: transparent; }
+  .op { display: none; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .cmp-body.over ~ .cmp-foot .op, .cmp.over .op { display: flex; }
+  .cmp-foot { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .cerrar { margin-left: auto; font-size: 22px; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--muted); padding: 4px 8px; }
+
+  @media (max-width: 900px) {
+    .explorer { grid-template-columns: 1fr; }
+    #map { height: 420px; }
+    .panel { min-height: 0; max-height: none; }
+    .cmp { padding: 8px; }
+    .cmp-body { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+    .cmp-body.over { grid-template-rows: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <a class="back" href="../">← Ejemplos</a>
+  <p class="kicker">Refotografía · Paisajes de la memoria</p>
+  <h1>Fotografías de ayer, paisajes de hoy</h1>
+  <p class="lede">Veinte fotografías de dominio público tomadas en Puerto Rico entre 1937 y 1942 por Jack Delano y Edwin Rosskam,
+    ubicadas en el mapa. Hay manglares rellenados, costas, cañaverales y ríos. Ábrelas y compáralas con la imagen satelital
+    de hoy o con Street View.</p>
+</header>
+
+<main>
+  <figure class="viz">
+    <div class="controls">
+      <button class="chip active" id="todas" type="button">Todos los años</button>
+      <span id="estado" style="font-size:13px;color:var(--muted)"></span>
+      <span class="leyenda">
+        <span><i style="background:var(--s-delano)"></i>Jack Delano</span>
+        <span><i style="background:var(--s-rosskam)"></i>Edwin Rosskam</span>
+      </span>
+    </div>
+    <div class="explorer">
+      <div id="map" role="region" aria-label="Mapa de fotografías históricas"></div>
+      <aside class="panel" id="panel" aria-live="polite">
+        <p class="empty"><strong>Elige una fotografía</strong> en el mapa o en la línea de tiempo.<br><br>
+          Cada punto marca el lugar aproximado donde se tomó la foto. Con «Comparar» la verás junto a la imagen satelital actual del mismo sitio.</p>
+      </aside>
+    </div>
+    <div id="timeline" aria-label="Fotografías por año"></div>
+    <figcaption>Línea de tiempo: cada punto es una fotografía. Haz clic en un año para filtrar el mapa y en un punto para abrir la foto.
+      La ubicación se asignó a mano a partir del pie de foto, así que es aproximada: indica el lugar, barrio o municipio, no el punto exacto desde donde se disparó.</figcaption>
+  </figure>
+</main>
+
+<section class="notes">
+  <h2>Método: refotografía</h2>
+  <p>La refotografía consiste en volver al lugar de una foto antigua, buscar el mismo encuadre y disparar de nuevo. El par de imágenes muestra lo que cambió
+    (el manglar rellenado, la playa que retrocedió, el cañaveral convertido en urbanización) y también lo que sigue igual. Aquí el «hoy» es
+    la imagen satelital de Esri y el enlace a Street View. En el Instituto, el «hoy» lo fotografiarían las propias comunidades.</p>
+
+  <h2>Idea para el Instituto</h2>
+  <div class="callout">
+    <p><strong>Archivo colectivo de cambio del paisaje.</strong> Cada grupo trae fotos familiares de su entorno: la playa de Piñones, la ciénaga de
+      Cataño, la costa de Arecibo, la finca en Morovis. Las ubicamos juntos en el mapa y luego cada persona sale a refotografiar el mismo sitio desde
+      el mismo ángulo. Los pares se pueden enriquecer con lo que no sale en la foto: qué aves había, dónde anidaba el tinglar, qué árboles se perdieron tras María.</p>
+    <p><strong>Modelo poscustodial:</strong> las fotos siguen en manos de sus dueñas y dueños. En el mapa público solo se muestra lo que cada familia decida
+      compartir (una copia de baja resolución, un pie de foto, una ubicación aproximada), y la comunidad decide sobre licencias, retiradas y usos.</p>
+  </div>
+  <p>Ejercicio posible para el taller: elegir una de estas veinte fotos, localizar el encuadre exacto en Street View, discutir qué seres vivos no humanos
+    (mangle, cangrejos, aves playeras, caña, ganado) aparecen o desaparecen entre ambas imágenes, y escribir un pie de foto colectivo.</p>
+
+  <h2>Datos</h2>
+  <ul>
+    <li><strong>Fotografías:</strong> colección Farm Security Administration / Office of War Information (FSA/OWI), Biblioteca del Congreso de EE. UU.
+      (Prints &amp; Photographs Division). <em>Sin restricciones conocidas de derechos de autor</em> (dominio público). Imágenes JPG de 1024 px descargadas de
+      <code>tile.loc.gov</code>; cada ficha enlaza al registro original.</li>
+    <li><strong>Metadatos:</strong> pie de foto original, fotógrafo, año y mes, tomados de la base de datos de
+      <a href="https://photogrammar.org/">Photogrammar</a> (Yale University), que deriva del catálogo de la Biblioteca del Congreso. Los títulos en español son traducciones nuestras.
+      Los pies originales usan el lenguaje de la época («slum», «jibaro»).</li>
+    <li><strong>Ubicación:</strong> asignada a mano a partir del lugar nombrado en el pie. La precisión de cada foto está indicada en su ficha.</li>
+    <li><strong>Imagen actual:</strong> Esri World Imagery (Esri, Maxar, Earthstar Geographics y otros), cargada como teselas en vivo.</li>
+    <li>Fecha de obtención: <span id="fecha">—</span>. Script reproducible: <code>obtener_datos.py</code> (solo biblioteca estándar de Python).</li>
+  </ul>
+</section>
+
+<footer class="page-foot">DH Hub · Instituto de Verano 2027 · Archivo climático invisible</footer>
+
+<div class="cmp" id="cmp" role="dialog" aria-modal="true" aria-labelledby="cmp-title">
+  <div class="cmp-box">
+    <div class="cmp-head">
+      <h3 id="cmp-title"></h3>
+      <button class="chip active" data-modo="lado" type="button">Lado a lado</button>
+      <button class="chip" data-modo="over" type="button">Superpuesta</button>
+      <button class="cerrar" id="cerrar" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div class="cmp-body" id="cmp-body">
+      <figure class="fig-foto"><figcaption id="cmp-cap-foto"></figcaption><div class="cmp-photo" id="cmp-photo" role="img"></div></figure>
+      <figure><figcaption>Hoy · imagen satelital Esri</figcaption><div id="cmpmap"></div></figure>
+    </div>
+    <div class="cmp-foot">
+      <label class="op">Opacidad de la foto <input type="range" id="op" min="0" max="1" step="0.05" value="0.6"></label>
+      <span id="cmp-prec"></span>
+      <a class="btn sec" id="cmp-sv" target="_blank" rel="noopener">Abrir en Street View ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="tooltip" id="tip"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script>
+const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+const LABELS = "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}";
+const ATTR = "Imagen: Esri, Maxar, Earthstar Geographics · Fotos: Biblioteca del Congreso (FSA/OWI)";
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const color = f => f.fotografo.includes("Delano") ? "var(--s-delano)" : "var(--s-rosskam)";
+const sv = f => `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${f.lat},${f.lon}`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const map = L.map("map", { scrollWheelZoom: false, zoomSnap: .25 }).setView([18.22, -66.45], 9);
+L.tileLayer(ESRI, { maxZoom: 19, attribution: ATTR }).addTo(map);
+L.tileLayer(LABELS, { maxZoom: 19, opacity: .8 }).addTo(map);
+
+let fotos = [], markers = {}, selId = null, yearFilter = null, cmpMap = null;
+const tip = document.getElementById("tip");
+
+function icon(f, sel) {
+  const s = sel ? 18 : 14;
+  return L.divIcon({ className: "", iconSize: [s, s],
+    html: `<div class="marker${sel ? " sel" : ""}" style="width:${s}px;height:${s}px;background:${color(f)}"></div>` });
+}
+
+function select(id, fly = true) {
+  if (selId && markers[selId]) markers[selId].setIcon(icon(fotos.find(f => f.id === selId), false)).setZIndexOffset(0);
+  selId = id;
+  const f = fotos.find(f => f.id === id);
+  markers[id].setIcon(icon(f, true)).setZIndexOffset(1000);
+  if (fly) map.flyTo([f.lat, f.lon], Math.max(map.getZoom(), 13), { duration: .8 });
+  const fecha = f.mes ? `${MESES[f.mes - 1]} de ${f.anio}` : f.anio;
+  document.getElementById("panel").innerHTML = `
+    <img class="foto" src="${f.img}" alt="${esc(f.titulo)}" id="pfoto">
+    <h3>${esc(f.titulo)}</h3>
+    <p class="orig">«${esc(f.titulo_original)}»</p>
+    <dl>
+      <dt>Fotógrafo</dt><dd>${esc(f.fotografo)}</dd>
+      <dt>Fecha</dt><dd>${fecha}</dd>
+      <dt>Lugar</dt><dd>${esc(f.lugar)}</dd>
+      <dt>Ubicación</dt><dd>${f.lat.toFixed(4)}, ${f.lon.toFixed(4)} · <em>${esc(f.precision)}</em></dd>
+      <dt>Signatura</dt><dd><a href="${f.loc}" target="_blank" rel="noopener">${esc(f.signatura)} · Biblioteca del Congreso ↗</a></dd>
+    </dl>
+    <div class="acciones">
+      <button class="btn" id="bcmp" type="button">Comparar con hoy</button>
+      <a class="btn sec" href="${sv(f)}" target="_blank" rel="noopener">Street View ↗</a>
+    </div>`;
+  document.getElementById("bcmp").onclick = () => openCmp(f);
+  document.getElementById("pfoto").onclick = () => openCmp(f);
+  d3.selectAll("#timeline .dot").classed("sel", d => d.id === id);
+}
+
+function applyFilter() {
+  fotos.forEach(f => {
+    const show = !yearFilter || f.anio === yearFilter;
+    if (show && !map.hasLayer(markers[f.id])) markers[f.id].addTo(map);
+    if (!show && map.hasLayer(markers[f.id])) map.removeLayer(markers[f.id]);
+  });
+  const n = yearFilter ? fotos.filter(f => f.anio === yearFilter).length : fotos.length;
+  document.getElementById("estado").textContent = yearFilter ? `${n} fotografías de ${yearFilter}` : `${n} fotografías, 1937–1942`;
+  document.getElementById("todas").classList.toggle("active", !yearFilter);
+  d3.selectAll("#timeline .band").classed("on", d => d === yearFilter).classed("off", d => yearFilter && d !== yearFilter);
+  const vis = fotos.filter(f => !yearFilter || f.anio === yearFilter);
+  if (vis.length) map.flyToBounds(L.latLngBounds(vis.map(f => [f.lat, f.lon])).pad(.25), { maxZoom: 12, duration: .8 });
+}
+
+function timeline() {
+  const el = document.getElementById("timeline");
+  const W = el.clientWidth, H = 96, years = d3.range(1937, 1943), r = 7, gap = 18, perRow = 6;
+  const x = d3.scaleBand(years, [0, W]).padding(.06);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+    .attr("aria-label", "Número de fotografías por año, 1937 a 1942");
+  const byYear = d3.group(fotos.slice().sort((a, b) => d3.ascending(a.fotografo, b.fotografo) || d3.ascending(a.mes, b.mes)), f => f.anio);
+  const band = svg.selectAll("g.band").data(years).join("g").attr("class", "band")
+    .attr("transform", d => `translate(${x(d)},0)`)
+    .on("click", (e, d) => { if (!byYear.has(d)) return; yearFilter = yearFilter === d ? null : d; applyFilter(); });
+  band.append("rect").attr("class", "bg").attr("width", x.bandwidth()).attr("height", H).attr("rx", 8);
+  band.append("text").attr("class", d => "yr" + (byYear.has(d) ? "" : " none")).attr("x", x.bandwidth() / 2).attr("y", H - 22).text(d => d);
+  band.append("text").attr("class", "cnt").attr("x", x.bandwidth() / 2).attr("y", H - 6)
+    .text(d => { const n = (byYear.get(d) || []).length; return n ? `${n} foto${n > 1 ? "s" : ""}` : "sin fotos"; });
+  band.each(function (yr) {
+    const list = byYear.get(yr) || [], cols = Math.min(perRow, list.length);
+    const x0 = x.bandwidth() / 2 - (cols - 1) * gap / 2;
+    d3.select(this).selectAll("circle").data(list).join("circle").attr("class", "dot")
+      .attr("r", r).attr("fill", color)
+      .attr("cx", (d, i) => x0 + (i % perRow) * gap)
+      .attr("cy", (d, i) => 44 - Math.floor(i / perRow) * gap - (list.length > perRow ? 0 : 9))
+      .on("mouseenter", (e, d) => { tip.innerHTML = `<strong>${esc(d.titulo)}</strong><br>${esc(d.lugar)} · ${d.anio}<br>${esc(d.fotografo)}`; tip.style.opacity = 1; })
+      .on("mousemove", e => { tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px"; })
+      .on("mouseleave", () => tip.style.opacity = 0)
+      .on("click", (e, d) => { e.stopPropagation(); select(d.id); });
+  });
+}
+
+function openCmp(f) {
+  const box = document.getElementById("cmp");
+  box.classList.add("open");
+  document.getElementById("cmp-title").textContent = `${f.titulo} (${f.anio})`;
+  document.getElementById("cmp-cap-foto").textContent = `${f.anio} · ${f.fotografo}`;
+  const ph = document.getElementById("cmp-photo");
+  ph.style.backgroundImage = `url(${f.img})`;
+  ph.setAttribute("aria-label", f.titulo);
+  document.getElementById("cmp-prec").textContent = `Ubicación ${f.precision}: busca el encuadre moviendo el mapa.`;
+  document.getElementById("cmp-sv").href = sv(f);
+  if (!cmpMap) {
+    cmpMap = L.map("cmpmap");
+    L.tileLayer(ESRI, { maxZoom: 19, attribution: "Esri, Maxar, Earthstar Geographics" }).addTo(cmpMap);
+    L.tileLayer(LABELS, { maxZoom: 19, opacity: .8 }).addTo(cmpMap);
+    cmpMap._pin = L.circleMarker([0, 0], { radius: 9, color: "#fff", weight: 2, fillOpacity: 1 }).addTo(cmpMap);
+  }
+  setTimeout(() => {
+    cmpMap.invalidateSize();
+    cmpMap.setView([f.lat, f.lon], /muy aprox|municipio|valle/.test(f.precision) ? 14 : 16);
+    cmpMap._pin.setLatLng([f.lat, f.lon]).setStyle({ fillColor: f.fotografo.includes("Delano") ? "#2a78d6" : "#eb6834" });
+  }, 30);
+  document.getElementById("cerrar").focus();
+}
+
+function setModo(m) {
+  document.querySelectorAll("[data-modo]").forEach(b => b.classList.toggle("active", b.dataset.modo === m));
+  document.getElementById("cmp-body").classList.toggle("over", m === "over");
+  document.getElementById("cmp").classList.toggle("over", m === "over");
+  document.getElementById("cmp-photo").style.opacity = m === "over" ? document.getElementById("op").value : 1;
+  setTimeout(() => cmpMap && cmpMap.invalidateSize(), 30);
+}
+document.querySelectorAll("[data-modo]").forEach(b => b.onclick = () => setModo(b.dataset.modo));
+document.getElementById("op").oninput = e => document.getElementById("cmp-photo").style.opacity = e.target.value;
+const closeCmp = () => document.getElementById("cmp").classList.remove("open");
+document.getElementById("cerrar").onclick = closeCmp;
+document.getElementById("cmp").onclick = e => { if (e.target.id === "cmp") closeCmp(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeCmp(); });
+document.getElementById("todas").onclick = () => { yearFilter = null; applyFilter(); };
+
+fetch("data/fotos.json").then(r => r.json()).then(d => {
+  fotos = d.fotos;
+  document.getElementById("fecha").textContent = d.obtenido;
+  fotos.forEach(f => {
+    markers[f.id] = L.marker([f.lat, f.lon], { icon: icon(f, false), title: f.titulo, keyboard: true })
+      .on("click", () => select(f.id, false))
+      .bindTooltip(`<strong>${esc(f.lugar)}</strong> · ${f.anio}`, { direction: "top", offset: [0, -8] })
+      .addTo(map);
+  });
+  timeline();
+  applyFilter();
+  const params = new URLSearchParams(location.search), q = params.get("foto");
+  if (q && markers[q]) select(q); else select("fsa2000029334", false);  // El Fanguito, por defecto
+  if (params.has("comparar")) { openCmp(fotos.find(f => f.id === selId)); if (params.get("comparar") === "over") setModo("over"); }
+});
+</script>
+</body>
+</html>
